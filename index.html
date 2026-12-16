@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>WoW Forever Raid Consumables</title>
-<meta name="claude:search" content="Interactive budget calculator for World of Warcraft: Forever raid consumables by role: tank, melee, hybrid, hunter, caster and healer. Each role shows a cheap minimum kit (flask, one elixir, food, weapon buff, potion), cost per raid night and per wipe, and tick-box extras that swap in better flasks, food or elixirs. Prices are editable.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -21,7 +20,7 @@ input,select{background:var(--in);color:var(--ink);border:1px solid var(--line);
 input[type=number]{width:80px}
 input.qi{width:56px}
 .key{max-width:760px;margin:0 auto 16px;color:var(--mut);font-size:13px;text-align:center}
-#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;max-width:1200px;margin:0 auto}
+#grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;max-width:1200px;margin:0 auto}
 .card{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:12px 12px 14px}
 .card h2{margin:0;font:700 22px Georgia,"Times New Roman",serif;color:var(--c)}
 .who{color:var(--mut);font-size:13px;margin-bottom:8px}
@@ -44,6 +43,21 @@ th.sg,td.sg{text-align:center;color:var(--mut);white-space:nowrap}
 .tot b{display:block;font-size:17px;color:var(--c)}
 .tot span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
 .nb{color:var(--warn);font-size:12px;min-height:16px;margin-top:4px}
+@media (max-width:620px){
+body{padding:12px}
+thead{display:none}
+table,tbody{display:block}
+tr{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.2fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+td{border:0;padding:0;display:block}
+tr td:first-child{grid-column:1/-1}
+td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);text-align:left;font-weight:400}
+td.sg,td.q,td.c{text-align:left}
+td.c{font-weight:700}
+td.sg{align-self:end;padding-bottom:7px}
+td.c{align-self:end;padding-bottom:7px}
+input[type=number]{width:100%}
+.tw{overflow-x:visible}
+}
 footer{max-width:760px;margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center}
 </style>
 </head>
@@ -61,7 +75,7 @@ function fmt(g){var c=Math.round(g*10000),G=Math.floor(c/10000),S=Math.floor(c%1
 if(G)o.push(G+"g");if(S||(G&&C))o.push(S+"s");if(C&&!G)o.push(C+"c");return o.length?o.join(" "):"0g"}
 function qd(m){return m.q!=null?m.q:KQ[m.k]}
 function row(m,r,s,i){var id=r.id+s+i,q=qd(m),ex=s==="ex";
-return '<tr id="r'+id+'"><td>'+'<input type="checkbox" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"'+(m.on?' checked':'')+'> '+m.n+(m.est?'<span class="est">est</span>':'')+'<small>'+m.t+'</small></td><td class="sg">'+q+'</td><td class="q"><input class="qi" type="number" min="0" value="'+q+'" data-f="q" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'">'+'</td><td><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"></td><td class="c" id="c'+id+'">—</td></tr>'}
+return '<tr id="r'+id+'"><td>'+'<input type="checkbox" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"'+(m.on?' checked':'')+'> '+m.n+(m.est?'<span class="est">est</span>':'')+'<small>'+m.t+'</small></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'">'+'</td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
 var h="";
 R.forEach(function(r){
 h+='<section class="card" style="--c:'+r.c+'"><h2>'+r.ic+' '+r.n+'</h2><div class="who">'+r.who+'</div><h3>Minimum kit</h3><div class="tw"><table><thead><tr><th>Item</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead>';
