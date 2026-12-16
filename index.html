@@ -5,100 +5,201 @@
 <title>WoW Forever Raid Consumables</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f4ecd8;--panel:#fffaf0;--ink:#2b2217;--mut:#6b5d47;--gold:#8a5d10;--line:#cdb88a;--in:#fff;--warn:#b3541e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--panel:#1a2133;--ink:#f1e8d0;--mut:#a9a08a;--gold:#e0b04a;--line:#5a4a22;--in:#0f1420;--warn:#f0a060}}
-:root[data-theme="dark"]{--bg:#0f1420;--panel:#1a2133;--ink:#f1e8d0;--mut:#a9a08a;--gold:#e0b04a;--line:#5a4a22;--in:#0f1420;--warn:#f0a060}
+:root{--bg:#121212;--panel:#1b1b1b;--panel2:#222;--ink:#e8e2d2;--mut:#9a9383;--gold:#e0b04a;--line:#363229;--in:#111;--warn:#f0a060;--good:#4cd137;--star:#e8c547;
+box-sizing:border-box;color-scheme:dark}
+[hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
-h1{font:700 clamp(22px,5vw,34px) Georgia,"Times New Roman",serif;color:var(--gold);margin:0;text-align:center}
-.sub{text-align:center;color:var(--mut);margin:4px 0 14px}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 14px;max-width:760px;margin:0 auto 10px}
-.ctl label{display:flex;gap:8px;align-items:center;font-weight:600}
-input,select{background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit}
-input[type=number]{width:80px}
-input.qi{width:56px}
-.key{max-width:760px;margin:0 auto 16px;color:var(--mut);font-size:13px;text-align:center}
-#grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;max-width:1200px;margin:0 auto}
-.card{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:12px 12px 14px}
-.card h2{margin:0;font:700 22px Georgia,"Times New Roman",serif;color:var(--c)}
-.who{color:var(--mut);font-size:13px;margin-bottom:8px}
-h3{margin:12px 0 4px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
-.tw{overflow-x:auto}
+body{margin:0;background:var(--bg) radial-gradient(1200px 400px at 50% -100px,#2a2216 0,transparent 70%) no-repeat;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 16px 40px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font:700 clamp(24px,5vw,36px) Georgia,"Times New Roman",serif;color:var(--gold);margin:6px 0 0;text-align:center;letter-spacing:.5px;text-shadow:0 2px 12px #0008}
+.sub{text-align:center;color:var(--mut);margin:4px 0 16px}
+a{color:inherit}
+/* role tabs */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 14px}
+.tab{appearance:none;background:var(--panel);color:var(--mut);border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:10px 10px 4px 4px;padding:9px 4px 8px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab .ti{font-size:22px;line-height:1.1}
+.tab b{font-size:13px;font-weight:600}
+.tab:hover{color:var(--ink);border-bottom-color:var(--c)}
+.tab.on{color:var(--ink);background:var(--panel2);border-color:var(--c);border-bottom-width:3px}
+.tab.on b{color:var(--c)}
+details.how{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;color:var(--mut);font-size:13.5px}
+details.how summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.how p{margin:8px 0 2px}
+/* role panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;overflow:clip}
+.sum{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:#171717ee;backdrop-filter:blur(6px);padding:10px 14px;border-bottom:1px solid var(--line)}
+.sum h2{margin:0;font:700 24px Georgia,"Times New Roman",serif;color:var(--c)}
+.who{color:var(--mut);font-size:13px}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(92px,1fr));gap:8px;flex:1 1 320px;max-width:480px}
+.tot div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center}
+.tot b{display:block;font-size:17px;color:var(--c)}
+.tot span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.msg{padding:0 14px}
+.nb{color:var(--warn);font-size:12.5px;margin-top:6px;min-height:0}
+.sv{color:var(--gold);font-size:13px;margin:6px 0 0}
+.cat{margin:14px 0 0}
+.ch{display:flex;align-items:baseline;gap:10px;padding:7px 14px;background:linear-gradient(90deg,#2b2417,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;list-style:none;user-select:none}
+.ch::-webkit-details-marker{display:none}
+.ch:before{content:"▾";color:var(--gold);width:12px;flex:none}
+details.cat:not([open])>.ch:before{content:"▸"}
+.ch:hover h3{color:#f3cd78}
+.ch .ks{margin-left:auto;font-style:normal;color:var(--ink);font-size:12.5px;white-space:nowrap}
+details.cat:not([open])>.ch{border-bottom-color:transparent}
+.ch h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.ch span{color:var(--mut);font-size:12.5px}
 table{width:100%;border-collapse:collapse}
-td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
-td small{display:block;color:var(--mut);font-size:12px}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);text-align:left;font-weight:600;padding:6px 6px 3px}
+th.r{text-align:right}
+th.sg,td.sg{text-align:center;color:var(--mut);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid #2a2721;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr td:first-child{padding-left:14px}
+tr td:last-child{padding-right:14px}
+td small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+td small.cr{color:var(--gold)}
+td small.sw{color:var(--mut);font-style:italic}
 td.q{white-space:nowrap;color:var(--mut)}
 td.c{text-align:right;white-space:nowrap;font-weight:600}
 tr.np td.c{color:var(--warn)}
-tr.off td{opacity:.4}
-tr.off td:first-child{text-decoration:line-through}
-.est{font-size:10px;background:var(--line);color:var(--ink);border-radius:4px;padding:0 4px;margin-left:4px}
-th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);text-align:left;font-weight:600;padding:2px 4px}
-th.r{text-align:right}
-th.sg,td.sg{text-align:center;color:var(--mut);white-space:nowrap}
-.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.tot div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
-.tot b{display:block;font-size:17px;color:var(--c)}
-.tot span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
-.nb{color:var(--warn);font-size:12px;min-height:16px;margin-top:4px}
-@media (max-width:620px){
-body{padding:12px}
+tr.off td{opacity:.42}
+tr.rp td:first-child .nm{text-decoration:line-through}
+.nm a{text-decoration:underline dotted;text-underline-offset:3px}
+.nm a:hover{color:var(--gold)}
+input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;vertical-align:-3px;margin:0 6px 0 0}
+input,select{box-sizing:border-box;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit}
+input[type=number]{width:98px}
+input.qi{width:60px}
+input:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.bd{font-size:11px;border-radius:4px;padding:2px 6px;white-space:nowrap;border:1px solid;display:inline-block}
+.bd.min{color:#5fe04a;border-color:#2f6b27;background:#14240f}
+.bd.alt{color:#4fd1c5;border-color:#1f5f5a;background:#0f2423}
+.bd.def{color:#6cb4ff;border-color:#27527f;background:#0f1d2b}
+.bd.up{color:#ff9466;border-color:#7a3d22;background:#2a1710}
+.bd.mana{color:#b99aff;border-color:#4f3a85;background:#1c1530}
+.bd.opt{color:#aaa393;border-color:#4a463c;background:#1f1e1a}
+td.pr{white-space:nowrap}
+tr.t-alt td:first-child{padding-left:30px}
+tr.t-alt td:first-child:before{content:"↳";color:var(--mut);margin-right:6px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px 2px;font-size:12.5px;color:var(--mut)}
+.chip{appearance:none;font:inherit;cursor:pointer;background:none;padding:0;border:0}
+.chip .bd{opacity:1}
+.chip.off .bd{opacity:.35;text-decoration:line-through}
+.chip.lock{cursor:default}
+.est{font-size:10px;background:var(--line);color:var(--ink);border-radius:4px;padding:0 4px;margin-left:5px}
+@media (max-width:700px){
+body{padding:10px 10px 30px}
+.tabs{gap:4px}
+.tab{padding:7px 2px 6px;border-radius:8px 8px 3px 3px}
+.tab .ti{font-size:19px}
+.tab b{font-size:11px}
+.sum{padding:8px 10px}
+.sum h2{font-size:20px}
+.sum>div:first-child{display:none}
+.tot{flex-basis:100%;max-width:none;gap:6px}
+.tot div{padding:3px 4px}
+.tot b{font-size:15px}
+.tot span{font-size:9.5px;letter-spacing:.4px}
+.msg{padding:0 10px}
+.ch{padding:6px 10px;flex-wrap:wrap;gap:2px 10px}
 thead{display:none}
 table,tbody{display:block}
-tr{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.2fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
-td{border:0;padding:0;display:block}
-tr td:first-child{grid-column:1/-1}
+tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:4px 8px;padding:10px;border-bottom:1px solid #2a2721}
+tr:last-child{border-bottom:0}
+td{border:0;padding:0;display:block;min-width:0}
+input[type=number]{min-width:0}
+tr td:first-child{grid-column:1/-1;padding-left:0}
+tr td:last-child{padding-right:0}
 td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);text-align:left;font-weight:400}
 td.sg,td.q,td.c{text-align:left}
+td.pr{grid-column:1/-1;padding-bottom:2px}
+td.pr:before{display:none}
 td.c{font-weight:700}
-td.sg{align-self:end;padding-bottom:7px}
-td.c{align-self:end;padding-bottom:7px}
+td.sg,td.c{align-self:end;padding-bottom:7px}
 input[type=number]{width:100%}
-.tw{overflow-x:visible}
 }
-footer{max-width:760px;margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center}
+footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;max-width:760px}
+.hide-alt tr.t-alt.off{display:none}
+.hide-def tr.t-def.off{display:none}
+.hide-up tr.t-up.off{display:none}
+.hide-mana tr.t-mana.off{display:none}
+.hide-opt tr.t-opt.off{display:none}
 </style>
 </head>
 <body>
+<div class="wrap">
 <h1>WoW Forever: Raid Consumables</h1>
-<p class="sub">Pick what you use · 3-hour night · Hyjal Summit and Barrow Deeps</p>
-<p class="key"><b>Suggested per raid:</b> 2 flasks, 10 of each elixir, 6 weapon buffs, 20 food and 10 of each potion. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them. Ticking an extra swaps out the minimum item it replaces. Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Per raid” is the full bring list, “without elixirs” is what you spend if nobody needs them, and “per wipe” is one rebuff of elixirs and food. Orange means no price yet.</p>
+<p class="sub">Pick your role · 3-hour night · Hyjal Summit and Barrow Deeps</p>
+<nav class="tabs" id="tabs"></nav>
+<details class="how"><summary>How this works</summary>
+<p><b>Priority:</b> ★ Minimum is the cheap kit for every attempt. ⇄ Alternative swaps out a minimum item and sits right under it, so you can pick one or the other. 🛡 Defensive adds health or armor. ⚔ Damage boost (✚ Healing boost for healers) adds output. 💧 Mana helps your mana last. Minor optimization costs a lot for a small gain. Tap a priority above the items to hide the ones you do not care about.</p>
+<p><b>Suggested per raid:</b> 2 flasks, 10 of each elixir, 6 weapon buffs, 20 food and 10 of each potion. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them. Ticking an extra swaps out the minimum item it replaces.</p>
+<p>Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Per raid” is the full bring list, “without elixirs” is what you spend if nobody needs them, and “per wipe” is one rebuff of elixirs and food. Orange means no price yet.</p></details>
 <main id="grid"></main>
-<footer>Pricing data from <a href="https://tradeskillmaster.com" style="color:inherit">TradeSkillMaster</a> · prices as of 2026-12-16 05:32:36 UTC (cheapest listing). Elixirs last 1 hour, flasks 2 hours, food 15 minutes, weapon buffs 30 minutes. “est” means nothing is listed, so the market value is shown. The +20 food recipes need an Iron Oven.</footer>
+<footer>Pricing data from <a href="https://tradeskillmaster.com">TradeSkillMaster</a> · prices as of 2026-12-16 05:32:36 UTC (cheapest listing). Elixirs last 1 hour, flasks 2 hours, food 15 minutes, weapon buffs 30 minutes. “est” means nothing is listed, so the market value is shown. The +20 food recipes need an Iron Oven. Craft costs use the cheapest listed materials, so farming your own herbs saves more.</footer>
+</div>
 <script>
 var KQ={fl:2,el:10,fd:20,wp:6,po:10};
-var R=[{"id": "tank", "n": "Tank", "ic": "🛡️", "c": "#3b82c4", "who": "Prot Warrior · Prot Paladin · Feral Tank", "min": [{"n": "Flask of the Titans", "t": "+1200 HP", "p": 33.9644, "k": "fl"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el"}, {"n": "Undermine Clam Chowder", "t": "cheap food, check the tooltip", "p": 0.0174, "k": "fd"}, {"n": "Dense stone", "t": "+8 weapon damage", "p": 0.1045, "k": "wp"}, {"n": "Greater Stoneshield", "t": "+2000 armor, 2 minutes", "p": 0.2822, "k": "po"}], "ex": [{"n": "Savory Turtle Stew (+20 Stam)", "t": "Iron Oven recipe", "p": 0.1187, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el"}, {"n": "Elemental Sharpening Stone", "t": "+2% crit", "p": 3.3321, "k": "wp", "rep": 3, "g": "r3"}]}, {"id": "melee", "n": "Melee", "ic": "⚔️", "c": "#c4453b", "who": "Rogue · Warrior · Feral Cat · Survival", "min": [{"n": "Natural Precision flask", "t": "2% less dodged or parried (Hyjal, Barrow Deeps)", "p": 38.7574, "k": "fl"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el"}, {"n": "Tender Wolf Steak", "t": "+15 Agi (Jungle Stew is the Alliance one)", "p": 0.0388, "k": "fd"}, {"n": "Dense stone", "t": "+8 weapon damage", "p": 0.1045, "k": "wp"}, {"n": "Major Frenzy Potion", "t": "+80 attack power", "p": 1.7599, "k": "po"}], "ex": [{"n": "Flask of Natural Aggression", "t": "+2% crit (Hyjal, Barrow Deeps)", "p": 53.9892, "k": "fl", "rep": 0, "g": "r0"}, {"n": "Flask of Natural Accuracy", "t": "+2% hit (Hyjal, Barrow Deeps)", "p": 40.9886, "k": "fl", "rep": 0, "g": "r0"}, {"n": "Flask of Natural Swiftness", "t": "+2% haste (Hyjal, Barrow Deeps)", "p": 49.5097, "k": "fl", "rep": 0, "g": "r0"}, {"n": "Flask of the Titans", "t": "+1200 HP", "p": 33.9644, "k": "fl", "rep": 0, "g": "r0"}, {"n": "Elixir of the Grizzly (swap)", "t": "+25 Str, +2% crit", "p": 2.1599, "k": "el", "rep": 1, "g": "r1"}, {"n": "Swiftstrike Steak / Flank au Poivre", "t": "+20 Agi, Iron Oven", "p": 0.1445, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Dumplings / Bruscitti / Stag Steak", "t": "+20 Str, Iron Oven", "p": 0.12, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el"}, {"n": "Elixir of Greater Strength", "t": "+25 Str", "p": 1.14, "k": "el"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el"}, {"n": "Elemental Sharpening Stone", "t": "+2% crit", "p": 3.3321, "k": "wp", "rep": 3, "g": "r3"}]}, {"id": "hybrid", "n": "Hybrid", "ic": "⚒️", "c": "#d9822b", "who": "Enhancement Shaman · Retribution Paladin", "min": [{"n": "Flask of Supreme Power", "t": "+150 spell damage", "p": 36.9253, "k": "fl"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el"}, {"n": "Savory Stag Sliders", "t": "+15 Str", "p": 0.0773, "k": "fd"}, {"n": "Wizard Oil", "t": "+24 spell damage", "p": 0.99, "k": "wp"}, {"n": "Major Spellblasting", "t": "+47 spell damage", "p": 2.05, "k": "po"}], "ex": [{"n": "Smoked Desert Dumplings", "t": "+20 Str", "p": 0.3378, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Lobster Stew / Baked Salmon", "t": "+28 spell damage", "p": 0.0737, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Greater Arcane Elixir", "t": "+35 spell damage", "p": 2.225, "k": "el"}, {"n": "Elixir of Holy Power", "t": "+40 Holy damage", "p": 1.1682, "k": "el"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el"}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el"}]}, {"id": "hunter", "n": "Hunter", "ic": "🏹", "c": "#4d9a4d", "who": "Beast Mastery · Marksmanship · Survival", "min": [{"n": "Distilled Wisdom flask", "t": "+2000 mana", "p": 36.9993, "k": "fl"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el"}, {"n": "Tender Wolf Steak", "t": "+15 Agi (Jungle Stew is the Alliance one)", "p": 0.0388, "k": "fd"}, {"n": "Lesser Mana Oil", "t": "mana regen", "p": 0.477, "k": "wp"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po"}], "ex": [{"n": "Flask of Natural Aggression", "t": "+2% crit (Hyjal, Barrow Deeps)", "p": 53.9892, "k": "fl", "rep": 0, "g": "r0"}, {"n": "Swiftstrike Steak / Flank au Poivre", "t": "+20 Agi, Iron Oven", "p": 0.1445, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el"}, {"n": "Elixir of Greater Fortitude", "t": "+HP", "p": 0.8369, "k": "el"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el"}, {"n": "Major Frenzy Potion", "t": "+80 attack power", "p": 1.7599, "k": "po"}]}, {"id": "caster", "n": "Caster", "ic": "🔮", "c": "#8a5ad6", "who": "Mage · Warlock · Shadow Priest · Elemental · Balance", "min": [{"n": "Flask of Supreme Power", "t": "+150 spell damage", "p": 36.9253, "k": "fl"}, {"n": "Greater Arcane Elixir", "t": "+35 spell damage", "p": 2.225, "k": "el"}, {"n": "Nightfin Soup", "t": "+22 spell damage", "p": 0.0181, "k": "fd"}, {"n": "Wizard Oil", "t": "+24 spell damage", "p": 0.99, "k": "wp"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po"}], "ex": [{"n": "Lobster Stew / Baked Salmon (+28)", "t": "+28 spell damage", "p": 0.0737, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Elixir of Shadow Power (+40 Shadow)", "t": "Shadow Priest, Warlock", "p": 1.4699, "k": "el"}, {"n": "Elixir of Nature Power (+40 Nature)", "t": "Elemental, Balance", "p": 1.209, "k": "el"}, {"n": "Elixir of Fire Power (+10 Fire)", "t": "weak, Fire Mage only", "p": 0.11, "k": "el"}, {"n": "Elixir of the Owl", "t": "+25 Int, +2% crit", "p": 3.2388, "k": "el"}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el"}, {"n": "Major Spellblasting", "t": "+47 spell damage", "p": 2.05, "k": "po"}]}, {"id": "healer", "n": "Healer", "ic": "✚", "c": "#2fa89a", "who": "Holy and Disc Priest · Holy Paladin · Resto Druid · Resto Shaman", "min": [{"n": "Distilled Wisdom flask", "t": "+2000 mana", "p": 36.9993, "k": "fl"}, {"n": "Greater Mageblood", "t": "+20 mp5", "p": 1.55, "k": "el"}, {"n": "Triage Tea", "t": "+22 healing", "p": 0.2478, "k": "fd"}, {"n": "Lesser Mana Oil", "t": "mana regen", "p": 0.477, "k": "wp"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po"}], "ex": [{"n": "Sage's Tea (+44 healing)", "t": "+44 healing", "p": 0.3149, "k": "fd", "rep": 2, "g": "r2"}, {"n": "Greater Cleric's Elixir", "t": "+40 healing", "p": 1.04, "k": "el"}, {"n": "Elixir of the Whale / Sages", "t": "+2% crit, take the cheaper", "p": 2.604, "k": "el"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el"}, {"n": "Major Mender's Potion", "t": "+88 healing, 30 seconds", "p": 1.9988, "k": "po"}]}];
-R.forEach(function(r){r.min.forEach(function(m){m.on=1})});
+var R=[{"id": "tank", "n": "Tank", "ic": "🛡️", "c": "#3b82c4", "who": "Prot Warrior · Prot Paladin · Feral Tank", "min": [{"n": "Flask of the Titans", "t": "+1200 HP", "p": 33.9644, "k": "fl", "lk": [["Flask of the Titans", 13510]], "tg": "min", "cr": 30.1367}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el", "lk": [["Elixir of the Phalanx", 250329]], "tg": "min", "cr": 0.9419}, {"n": "Undermine Clam Chowder", "t": "+15 Stamina", "p": 0.0174, "k": "fd", "lk": [["Undermine Clam Chowder", 16766]], "tg": "min"}, {"n": "Dense stone", "t": "+8 weapon damage", "p": 0.1045, "k": "wp", "lk": [["Dense stone", 12404]], "tg": "min"}, {"n": "Greater Stoneshield", "t": "+2000 armor, 2 minutes", "p": 0.2822, "k": "po", "lk": [["Greater Stoneshield", 13455]], "tg": "min", "cr": 0.2383}], "ex": [{"n": "Savory Turtle Stew (+20 Stam)", "t": "Iron Oven recipe", "p": 0.1187, "k": "fd", "lk": [["Savory Turtle Stew (+20 Stam)", 250068]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el", "lk": [["Elixir of the Mongoose", 13452]], "tg": "up", "cr": 0.9049}, {"n": "Elemental Sharpening Stone", "t": "+2% crit", "p": 3.3321, "k": "wp", "lk": [["Elemental Sharpening Stone", 18262]], "tg": "alt", "rep": 3, "g": "r3"}]}, {"id": "melee", "n": "Melee", "ic": "⚔️", "c": "#c4453b", "who": "Rogue · Warrior · Feral Cat · Survival", "min": [{"n": "Natural Precision flask", "t": "2% less dodged or parried (Hyjal, Barrow Deeps)", "p": 38.7574, "k": "fl", "lk": [["Natural Precision flask", 274275]], "tg": "min"}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el", "lk": [["Elixir of the Mongoose", 13452]], "tg": "min", "cr": 0.9049}, {"n": "Tender Wolf Steak", "t": "+15 Agi (Jungle Stew is the Alliance one)", "p": 0.0388, "k": "fd", "lk": [["Tender Wolf Steak", 18045]], "tg": "min"}, {"n": "Dense stone", "t": "+8 weapon damage", "p": 0.1045, "k": "wp", "lk": [["Dense stone", 12404]], "tg": "min"}, {"n": "Major Frenzy Potion", "t": "+80 attack power", "p": 1.7599, "k": "po", "lk": [["Major Frenzy Potion", 250943]], "tg": "min"}], "ex": [{"n": "Flask of Natural Aggression", "t": "+2% crit (Hyjal, Barrow Deeps)", "p": 53.9892, "k": "fl", "lk": [["Flask of Natural Aggression", 274274]], "tg": "alt", "rep": 0, "g": "r0"}, {"n": "Flask of Natural Accuracy", "t": "+2% hit (Hyjal, Barrow Deeps)", "p": 40.9886, "k": "fl", "lk": [["Flask of Natural Accuracy", 274273]], "tg": "alt", "rep": 0, "g": "r0"}, {"n": "Flask of Natural Swiftness", "t": "+2% haste (Hyjal, Barrow Deeps)", "p": 49.5097, "k": "fl", "lk": [["Flask of Natural Swiftness", 274276]], "tg": "alt", "rep": 0, "g": "r0"}, {"n": "Flask of the Titans", "t": "+1200 HP", "p": 33.9644, "k": "fl", "lk": [["Flask of the Titans", 13510]], "tg": "alt", "cr": 30.1367, "rep": 0, "g": "r0"}, {"n": "Elixir of the Grizzly (swap)", "t": "+25 Str, +2% crit", "p": 2.1599, "k": "el", "lk": [["Elixir of the Grizzly (swap)", 250351]], "tg": "alt", "rep": 1, "g": "r1"}, {"n": "Swiftstrike Steak / Flank au Poivre", "t": "+20 Agi, Iron Oven", "p": 0.1445, "k": "fd", "lk": [["Swiftstrike Steak", 250072], ["Flank au Poivre", 250069]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Dumplings / Bruscitti / Stag Steak", "t": "+20 Str, Iron Oven", "p": 0.12, "k": "fd", "lk": [["Dumplings", 20452], ["Bruscitti", 250070], ["Stag Steak", 250071]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el", "lk": [["Distilled Firewater", 12820]], "tg": "up"}, {"n": "Elixir of Greater Strength", "t": "+25 Str", "p": 1.14, "k": "el", "lk": [["Elixir of Greater Strength", 9206]], "tg": "up"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el", "lk": [["Elixir of the Phalanx", 250329]], "tg": "def", "cr": 0.9419}, {"n": "Elemental Sharpening Stone", "t": "+2% crit", "p": 3.3321, "k": "wp", "lk": [["Elemental Sharpening Stone", 18262]], "tg": "alt", "rep": 3, "g": "r3"}]}, {"id": "hybrid", "n": "Hybrid", "ic": "⚒️", "c": "#d9822b", "who": "Enhancement Shaman · Retribution Paladin", "min": [{"n": "Flask of Supreme Power", "t": "+150 spell damage", "p": 36.9253, "k": "fl", "lk": [["Flask of Supreme Power", 13512]], "tg": "min", "cr": 33.0005}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el", "lk": [["Elixir of the Mongoose", 13452]], "tg": "min", "cr": 0.9049}, {"n": "Savory Stag Sliders", "t": "+15 Str", "p": 0.0773, "k": "fd", "lk": [["Savory Stag Sliders", 250065]], "tg": "min"}, {"n": "Wizard Oil", "t": "+24 spell damage", "p": 0.99, "k": "wp", "lk": [["Wizard Oil", 20750]], "tg": "min"}, {"n": "Major Spellblasting", "t": "+47 spell damage", "p": 2.05, "k": "po", "lk": [["Major Spellblasting", 250937]], "tg": "min"}], "ex": [{"n": "Smoked Desert Dumplings", "t": "+20 Str", "p": 0.3378, "k": "fd", "lk": [["Smoked Desert Dumplings", 20452]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Lobster Stew / Baked Salmon", "t": "+28 spell damage", "p": 0.0737, "k": "fd", "lk": [["Lobster Stew", 13933], ["Baked Salmon", 13935]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Greater Arcane Elixir", "t": "+35 spell damage", "p": 2.225, "k": "el", "lk": [["Greater Arcane Elixir", 13454]], "tg": "up"}, {"n": "Elixir of Holy Power", "t": "+40 Holy damage", "p": 1.1682, "k": "el", "lk": [["Elixir of Holy Power", 21546]], "tg": "up"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el", "lk": [["Distilled Firewater", 12820]], "tg": "up"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el", "lk": [["Elixir of the Phalanx", 250329]], "tg": "def", "cr": 0.9419}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el", "lk": [["Greater Mageblood Elixir", 250341]], "tg": "mana"}]}, {"id": "hunter", "n": "Hunter", "ic": "🏹", "c": "#4d9a4d", "who": "Beast Mastery · Marksmanship · Survival", "min": [{"n": "Distilled Wisdom flask", "t": "+2000 mana", "p": 36.9993, "k": "fl", "lk": [["Distilled Wisdom flask", 13511]], "tg": "min", "cr": 33.1295}, {"n": "Elixir of the Mongoose", "t": "+25 Agi, +2% crit", "p": 1.01, "k": "el", "lk": [["Elixir of the Mongoose", 13452]], "tg": "min", "cr": 0.9049}, {"n": "Tender Wolf Steak", "t": "+15 Agi (Jungle Stew is the Alliance one)", "p": 0.0388, "k": "fd", "lk": [["Tender Wolf Steak", 18045]], "tg": "min"}, {"n": "Lesser Mana Oil", "t": "mana regen", "p": 0.477, "k": "wp", "lk": [["Lesser Mana Oil", 20747]], "tg": "min"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po", "lk": [["Major Mana Potion", 13444]], "tg": "min"}], "ex": [{"n": "Flask of Natural Aggression", "t": "+2% crit (Hyjal, Barrow Deeps)", "p": 53.9892, "k": "fl", "lk": [["Flask of Natural Aggression", 274274]], "tg": "alt", "rep": 0, "g": "r0"}, {"n": "Swiftstrike Steak / Flank au Poivre", "t": "+20 Agi, Iron Oven", "p": 0.1445, "k": "fd", "lk": [["Swiftstrike Steak", 250072], ["Flank au Poivre", 250069]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el", "lk": [["Greater Mageblood Elixir", 250341]], "tg": "mana"}, {"n": "Elixir of Greater Fortitude", "t": "+HP", "p": 0.8369, "k": "el", "lk": [["Elixir of Greater Fortitude", 250335]], "tg": "def"}, {"n": "Distilled Firewater", "t": "+attack power", "p": 1.49, "k": "el", "lk": [["Distilled Firewater", 12820]], "tg": "up"}, {"n": "Major Frenzy Potion", "t": "+80 attack power", "p": 1.7599, "k": "po", "lk": [["Major Frenzy Potion", 250943]], "tg": "up"}]}, {"id": "caster", "n": "Caster", "ic": "🔮", "c": "#8a5ad6", "who": "Mage · Warlock · Shadow Priest · Elemental · Balance", "min": [{"n": "Flask of Supreme Power", "t": "+150 spell damage", "p": 36.9253, "k": "fl", "lk": [["Flask of Supreme Power", 13512]], "tg": "min", "cr": 33.0005}, {"n": "Greater Arcane Elixir", "t": "+35 spell damage", "p": 2.225, "k": "el", "lk": [["Greater Arcane Elixir", 13454]], "tg": "min"}, {"n": "Nightfin Soup", "t": "+22 spell damage", "p": 0.0181, "k": "fd", "lk": [["Nightfin Soup", 13931]], "tg": "min"}, {"n": "Wizard Oil", "t": "+24 spell damage", "p": 0.99, "k": "wp", "lk": [["Wizard Oil", 20750]], "tg": "min"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po", "lk": [["Major Mana Potion", 13444]], "tg": "min"}], "ex": [{"n": "Lobster Stew / Baked Salmon (+28)", "t": "+28 spell damage", "p": 0.0737, "k": "fd", "lk": [["Lobster Stew", 13933], ["Baked Salmon (+28)", 13935]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Elixir of Shadow Power (+40 Shadow)", "t": "Shadow Priest, Warlock", "p": 1.4699, "k": "el", "lk": [["Elixir of Shadow Power (+40 Shadow)", 9264]], "tg": "up"}, {"n": "Elixir of Nature Power (+40 Nature)", "t": "Elemental, Balance", "p": 1.209, "k": "el", "lk": [["Elixir of Nature Power (+40 Nature)", 250343]], "tg": "up"}, {"n": "Elixir of Fire Power (+10 Fire)", "t": "weak, Fire Mage only", "p": 0.11, "k": "el", "lk": [["Elixir of Fire Power (+10 Fire)", 6373]], "tg": "opt"}, {"n": "Elixir of the Owl", "t": "+25 Int, +2% crit", "p": 3.2388, "k": "el", "lk": [["Elixir of the Owl", 250337]], "tg": "up"}, {"n": "Greater Mageblood Elixir", "t": "+20 mp5", "p": 1.55, "k": "el", "lk": [["Greater Mageblood Elixir", 250341]], "tg": "mana"}, {"n": "Major Spellblasting", "t": "+47 spell damage", "p": 2.05, "k": "po", "lk": [["Major Spellblasting", 250937]], "tg": "up"}]}, {"id": "healer", "n": "Healer", "ic": "✚", "c": "#2fa89a", "who": "Holy and Disc Priest · Holy Paladin · Resto Druid · Resto Shaman", "min": [{"n": "Distilled Wisdom flask", "t": "+2000 mana", "p": 36.9993, "k": "fl", "lk": [["Distilled Wisdom flask", 13511]], "tg": "min", "cr": 33.1295}, {"n": "Greater Mageblood", "t": "+20 mp5", "p": 1.55, "k": "el", "lk": [["Greater Mageblood", 250341]], "tg": "min"}, {"n": "Triage Tea", "t": "+22 healing", "p": 0.2478, "k": "fd", "lk": [["Triage Tea", 249868]], "tg": "min"}, {"n": "Lesser Mana Oil", "t": "mana regen", "p": 0.477, "k": "wp", "lk": [["Lesser Mana Oil", 20747]], "tg": "min"}, {"n": "Major Mana Potion", "t": "mana", "p": 2.099, "k": "po", "lk": [["Major Mana Potion", 13444]], "tg": "min"}], "ex": [{"n": "Sage's Tea (+44 healing)", "t": "+44 healing", "p": 0.3149, "k": "fd", "lk": [["Sage's Tea (+44 healing)", 249870]], "tg": "alt", "rep": 2, "g": "r2"}, {"n": "Greater Cleric's Elixir", "t": "+40 healing", "p": 1.04, "k": "el", "lk": [["Greater Cleric's Elixir", 250333]], "tg": "up"}, {"n": "Elixir of the Whale / Sages", "t": "+2% crit, take the cheaper", "p": 2.604, "k": "el", "lk": [["Elixir of the Whale", 250348], ["Sages", 250338]], "tg": "opt"}, {"n": "Elixir of the Phalanx", "t": "+400 HP, +500 armor", "p": 1.1075, "k": "el", "lk": [["Elixir of the Phalanx", 250329]], "tg": "def", "cr": 0.9419}, {"n": "Major Mender's Potion", "t": "+88 healing, 30 seconds", "p": 1.9988, "k": "po", "lk": [["Major Mender's Potion", 250949]], "tg": "up"}]}];
+var TL={min:"★ Minimum",alt:"⇄ Alternative",def:"🛡 Defensive",up:"⚔ Damage boost",mana:"💧 Mana",opt:"Minor optimization"},TO={min:0,alt:1,def:2,up:3,mana:4,opt:5};
+function tl(tg,r){return tg==="up"&&r.id==="healer"?"✚ Healing boost":TL[tg]}
+var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["fd","🍖","Food","One food buff. Lasts 15 minutes and is lost on death."],["wp","🗡️","Weapon buffs","Stones and oils. Last 30 minutes and survive death."],["po","💧","Potions","All potions share a 2 minute cooldown."]];
+R.forEach(function(r){r.min.forEach(function(m){m.on=1;m.tg="min"});r.ex.forEach(function(m){m.tg=m.tg||"up"})});
 function fmt(g){var c=Math.round(g*10000),G=Math.floor(c/10000),S=Math.floor(c%10000/100),C=c%100,o=[];
 if(G)o.push(G+"g");if(S||(G&&C))o.push(S+"s");if(C&&!G)o.push(C+"c");return o.length?o.join(" "):"0g"}
 function qd(m){return m.q!=null?m.q:KQ[m.k]}
-function row(m,r,s,i){var id=r.id+s+i,q=qd(m),ex=s==="ex";
-return '<tr id="r'+id+'"><td>'+'<input type="checkbox" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"'+(m.on?' checked':'')+'> '+m.n+(m.est?'<span class="est">est</span>':'')+'<small>'+m.t+'</small></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'">'+'</td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p" data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
-var h="";
+function nm(m){return m.lk.map(function(a){return '<a href="https://www.wowhead.com/forever/item='+a[1]+'" target="_blank" rel="noopener">'+a[0]+'</a>'}).join(' / ')}
+function row(m,r,s,i){var id=r.id+s+i,q=qd(m),at=' data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"';
+var sw=(s==="ex"&&m.rep!=null)?'<small class="sw">Swaps out '+r.min[m.rep].n+'</small>':'';
+return '<tr id="r'+id+'"><td><input type="checkbox"'+at+(m.on?' checked':'')+'><span class="nm">'+nm(m)+'</span>'+(m.est?'<span class="est">est</span>':'')+'<small>'+m.t+'</small>'+sw+(m.cr!=null?'<small class="cr" id="s'+id+'"></small>':'')+'</td><td class="pr" data-l="Priority"><span class="bd '+m.tg+'">'+tl(m.tg,r)+'</span></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q"'+at+'></td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p"'+at+'></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
+function chips(r){var seen={},o='<div class="flt">Show:';
+r.min.concat(r.ex).forEach(function(m){seen[m.tg]=1});
+Object.keys(TO).forEach(function(k){if(seen[k])o+=' <button type="button" class="chip'+(k==="min"?' lock':'')+'" data-c="'+k+'" data-r="'+r.id+'"'+(k==="min"?' disabled title="Always shown"':'')+'><span class="bd '+k+'">'+tl(k,r)+'</span></button>'});
+return o+'</div>'}
+var tabs="",h="";
 R.forEach(function(r){
-h+='<section class="card" style="--c:'+r.c+'"><h2>'+r.ic+' '+r.n+'</h2><div class="who">'+r.who+'</div><h3>Minimum kit</h3><div class="tw"><table><thead><tr><th>Item</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead>';
-r.min.forEach(function(m,i){h+=row(m,r,"min",i)});
-h+='</table></div><div class="tot"><div><b id="a'+r.id+'">—</b><span>Per raid</span></div><div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div></div><div class="nb" id="n'+r.id+'"></div><h3>Extras (tick to add or swap in)</h3><div class="tw"><table><thead><tr><th>Item</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead>';
-r.ex.forEach(function(m,i){h+=row(m,r,"ex",i)});
-h+='</table></div></section>'});
+tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><span class="ti">'+r.ic+'</span><b>'+r.n+'</b></button>';
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+r.n+'</h2><div class="who">'+r.who+'</div></div><div class="tot"><div><b id="a'+r.id+'">—</b><span>Per raid</span></div><div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div></div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+chips(r);
+CATS.forEach(function(c){var list=[],rows="";
+r.min.forEach(function(m,i){if(m.k!==c[0])return;list.push([m,"min",i]);
+r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
+var rest=[];r.ex.forEach(function(x,j){if(x.rep==null&&x.k===c[0])rest.push([x,"ex",j])});
+rest.sort(function(a,b){return TO[a[0].tg]-TO[b[0].tg]});list=list.concat(rest);
+list.forEach(function(x){rows+=row(x[0],r,x[1],x[2])});
+if(!rows)return;
+h+='<details class="cat" open><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
+h+='</section>'});
+document.getElementById("tabs").innerHTML=tabs;
 document.getElementById("grid").innerHTML=h;
+function show(id){R.forEach(function(r){document.getElementById("p"+r.id).hidden=r.id!==id});
+[].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.dataset.t===id)});
+try{history.replaceState(null,"","#"+id)}catch(e){}}
+function find(id){return R.filter(function(x){return x.id===id})[0]}
+function fromHash(){var id=(location.hash||"").slice(1).toLowerCase();show(find(id)?id:R[0].id)}
+document.getElementById("grid").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b||b.disabled)return;
+var pn=document.getElementById("p"+b.dataset.r),off=b.classList.toggle("off");pn.classList.toggle("hide-"+b.dataset.c,off)});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)show(b.dataset.t)});
+window.addEventListener("hashchange",fromHash);
 function calc(){
-R.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0;
+R.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0,save=0,cs={},ac={};
 r.ex.forEach(function(m){if(m.on&&m.rep!=null)rep[m.rep]=1});
 function add(m,s,i){var q=+qd(m)||0;
 var c=document.getElementById("c"+r.id+s+i),tr=document.getElementById("r"+r.id+s+i),act=s==="min"?(!rep[i]&&!!m.on):!!m.on;
-tr.className=((s==="min"&&rep[i])||!m.on?"off":"")+(m.p==null&&act?" np":"");
+tr.className=((s==="min"&&rep[i])?"rp off":(!m.on?"off":""))+(m.p==null&&act?" np":"")+" t-"+m.tg;
 c.textContent=m.p==null?"—":fmt(m.p*q);
-if(!act)return;if(m.p==null){un++;return}
-raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
+var sv=document.getElementById("s"+r.id+s+i);
+if(sv){if(m.p==null||m.cr==null)sv.textContent="";else{var df=m.p-m.cr;
+sv.textContent=df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
+if(act&&df>0)save+=df*q}}
+if(!act)return;ac[m.k]=(ac[m.k]||0)+1;if(m.p==null){un++;return}
+cs[m.k]=(cs[m.k]||0)+m.p*q;raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
 r.min.forEach(function(m,i){add(m,"min",i)});r.ex.forEach(function(m,i){add(m,"ex",i)});
+CATS.forEach(function(c){var e=document.getElementById("k"+r.id+c[0]);if(e)e.textContent=ac[c[0]]?ac[c[0]]+" selected · "+fmt(cs[c[0]]||0):"none selected"});
 document.getElementById("a"+r.id).textContent=(un?"≥ ":"")+fmt(raid);
 document.getElementById("d"+r.id).textContent=(un?"≥ ":"")+fmt(raid-el);
 document.getElementById("b"+r.id).textContent=(un?"≥ ":"")+fmt(wipe);
+document.getElementById("v"+r.id).textContent=save>0?"Crafting instead of buying saves about "+fmt(save)+" on what you have ticked (needs Alchemy and the recipes; materials bought from the AH).":"";
 document.getElementById("n"+r.id).textContent=un?un+" active item"+(un>1?"s":"")+" still need a price, so totals are a floor.":""})}
-function find(id){return R.filter(function(x){return x.id===id})[0]}
 document.addEventListener("input",function(e){var t=e.target,d=t.dataset;
 if(d&&d.f){var m=find(d.r)[d.s][+d.i],v=parseFloat(t.value);
 if(d.f==="p")m.p=isNaN(v)?null:v;else m.q=isNaN(v)?0:v}calc()});
@@ -106,7 +207,7 @@ document.addEventListener("change",function(e){var t=e.target,d=t.dataset;
 if(t.type==="checkbox"&&d.r){var r=find(d.r),m=r[d.s][+d.i];m.on=t.checked;
 if(m.on&&m.g&&d.s==="ex")r.ex.forEach(function(o,j){if(o!==m&&o.g===m.g){o.on=false;document.querySelector('input[type=checkbox][data-r="'+r.id+'"][data-s="ex"][data-i="'+j+'"]').checked=false}})}
 calc()});
-calc();
+fromHash();calc();
 </script>
 </body>
 </html>
