@@ -136,7 +136,7 @@ footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;ma
 <p><b>Suggested per raid:</b> 2 flasks, 10 of each elixir, 6 weapon buffs, 20 food and 10 of each potion. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them. Ticking an extra swaps out the minimum item it replaces.</p>
 <p>Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Per raid” is the full bring list, “without elixirs” is what you spend if nobody needs them, and “per wipe” is one rebuff of elixirs and food. Orange means no price yet.</p></details>
 <main id="grid"></main>
-<footer>Pricing data from <a href="https://tradeskillmaster.com">TradeSkillMaster</a> · prices as of 2026-12-16 05:32:36 UTC (cheapest listing). Elixirs last 1 hour, flasks 2 hours, food 15 minutes, weapon buffs 30 minutes. “est” means nothing is listed, so the market value is shown. The +20 food recipes need an Iron Oven. Craft costs use the cheapest listed materials, so farming your own herbs saves more.</footer>
+<footer>Pricing data from <a href="https://tradeskillmaster.com">TradeSkillMaster</a> · prices as of <time datetime="2026-12-16T05:32:36Z">2026-12-16 05:32:36 UTC</time> (cheapest listing). Elixirs last 1 hour, flasks 2 hours, food 15 minutes, weapon buffs 30 minutes. “est” means nothing is listed, so the market value is shown. The +20 food recipes need an Iron Oven. Craft costs use the cheapest listed materials, so farming your own herbs saves more.</footer>
 </div>
 <script>
 var KQ={fl:2,el:10,fd:20,wp:6,po:10};
@@ -207,6 +207,8 @@ document.addEventListener("change",function(e){var t=e.target,d=t.dataset;
 if(t.type==="checkbox"&&d.r){var r=find(d.r),m=r[d.s][+d.i];m.on=t.checked;
 if(m.on&&m.g&&d.s==="ex")r.ex.forEach(function(o,j){if(o!==m&&o.g===m.g){o.on=false;document.querySelector('input[type=checkbox][data-r="'+r.id+'"][data-s="ex"][data-i="'+j+'"]').checked=false}})}
 calc()});
+try{[].forEach.call(document.querySelectorAll("time[datetime]"),function(e){var d=new Date(e.getAttribute("datetime"));
+if(!isNaN(d))e.textContent=d.toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})})}catch(e){}
 fromHash();calc();
 </script>
 </body>
