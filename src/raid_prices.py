@@ -214,12 +214,18 @@ K("wicked", "Elixir of Wicked Regeneration", [250336], "el", "mana and health re
 K("cleric", "Greater Cleric's Elixir", [250333], "el", "+40 healing", "up", ["heal"])
 K("scrollcat", "Scroll of Cat Familiar", [277493], "el", "+12 Int, Wowhead lists it for Mages", "opt", ["catfam"])
 K("scrollprot", "Scroll of Protection IV", [10305], "el", "armor, Wowhead lists it for Mages", "def", ["scrollarmor"])
-# Blasted Lands buffs: Wowhead says one at a time.
-K("roids", "R.O.I.D.S.", [8410], "el", "Blasted Lands buff (Strength), one at a time." + NOAH, "up", ["bl"])
-K("scorpok", "Ground Scorpok Assay", [8412], "el", "Blasted Lands buff (Agility), one at a time." + NOAH, "up", ["bl"])
-K("lungjuice", "Lung Juice Cocktail", [8411], "el", "Blasted Lands buff (Stamina), one at a time." + NOAH, "def", ["bl"])
-K("cortex", "Cerebral Cortex Compound", [8423], "el", "Blasted Lands buff (Intellect), one at a time." + NOAH, "up", ["bl"])
-K("gizzard", "Gizzard Gum", [8424], "el", "Blasted Lands buff (Spirit), one at a time." + NOAH, "mana", ["bl"])
+# Blasted Lands buffs: one quest turn-in gives one item (unique, so you carry one of each).
+# Priced from the quest parts on the AH, see QUESTS below. One guide says only one can be active at a time.
+QN = " Priced from the quest parts: "
+K("roids", "R.O.I.D.S.", [8410], "el", "+25 Strength for 1 hour, from Bloodmage Drazial." + QN + "3 Snickerfang Jowl, 2 Blasted Boar Lung, 1 Scorpok Pincer.", "up", ["bl"], q=1)
+K("scorpok", "Ground Scorpok Assay", [8412], "el", "+25 Agility for 1 hour, from Bloodmage Drazial." + QN + "3 Scorpok Pincer, 2 Vulture Gizzard, 1 Blasted Boar Lung.", "up", ["bl"], q=1)
+K("lungjuice", "Lung Juice Cocktail", [8411], "el", "+25 Stamina for 1 hour, from Bloodmage Drazial." + QN + "3 Blasted Boar Lung, 2 Scorpok Pincer, 1 Basilisk Brain.", "def", ["bl"], q=1)
+K("cortex", "Cerebral Cortex Compound", [8423], "el", "+25 Intellect for 1 hour, from Bloodmage Lynnore." + QN + "10 Basilisk Brain, 2 Vulture Gizzard.", "up", ["bl"], q=1)
+K("gizzard", "Gizzard Gum", [8424], "el", "+25 Spirit for 1 hour, from Bloodmage Lynnore." + QN + "10 Vulture Gizzard, 2 Snickerfang Jowl.", "mana", ["bl"], q=1)
+# quest reward -> parts handed in (item id: count). Parts: 8391 Snickerfang Jowl, 8392 Blasted Boar Lung,
+# 8393 Scorpok Pincer, 8394 Basilisk Brain, 8396 Vulture Gizzard. Checked on outof.games (Forever) and gamingcy.
+QUESTS = {8410: {8391: 3, 8392: 2, 8393: 1}, 8411: {8392: 3, 8393: 2, 8394: 1}, 8412: {8393: 3, 8396: 2, 8392: 1},
+          8423: {8394: 10, 8396: 2}, 8424: {8396: 10, 8391: 2}}
 
 # Food: one food buff. Dragonbreath Chili and the drinks are separate buffs and stack with it.
 K("chowder", "Undermine Clam Chowder", [16766], "fd", "+15 Stamina, the cheap tank food", "def", ["food"])
@@ -571,6 +577,21 @@ def item_cost(it, prices, estimated):
     return (c[0] * qty_of(it), c[1] in estimated) if c else (None, False)
 
 
+def add_quest_prices(prices, estimated):
+    """Blasted Lands buffs bind on pickup, so price each one as the AH cost of the parts the quest takes."""
+    for item, parts in QUESTS.items():
+        total, est = 0, False
+        for part, n in parts.items():
+            if part not in prices:
+                break
+            total += prices[part] * n
+            est = est or part in estimated
+        else:
+            prices[item] = total
+            if est:
+                estimated.add(item)
+
+
 def qty_of(it):
     return it.get("q", QTY[it["kind"]])
 
@@ -596,6 +617,8 @@ def js_items(items, prices, estimated, extra):
             o["est"] = 1
         if it.get("free"):
             o["fr"] = 1
+        if it["ids"][0] in QUESTS:
+            o["qs"] = 1
         if extra:
             for a, b in (("rep", "rep"), ("cf", "cf"), ("par", "par"), ("req", "req"), ("in_", "in")):
                 if it.get(a) not in (None, []):
@@ -810,6 +833,7 @@ if __name__ == "__main__":
         print("TradeSkillMaster has no new data since the last run, nothing to do.")
         sys.exit(0)
     prices, estimated = read_prices(rows)
+    add_quest_prices(prices, estimated)
     head = [h.strip().lower() for h in rows[0]]
     stamp = rows[1][head.index("updatedat")].replace("T", " ").replace("Z", " UTC") if "updatedat" in head else ""
     try:
