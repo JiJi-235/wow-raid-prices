@@ -5,6 +5,9 @@ Pricing data from TradeSkillMaster (tradeskillmaster.com).
 Setup (Windows PowerShell, one time):
   setx DISCORD_WEBHOOK_URL "https://discord.com/api/webhooks/..."   # keep this secret
   setx TSM_REALM "pvp-horde"
+On GitHub (see .github/workflows/update-prices.yml) the same script runs every 3 hours with the webhook kept
+in the repo's secrets, and only rebuilds when TradeSkillMaster has published new data.
+
 Run:  python raid_prices.py --dry          (preview the Discord post in the terminal)
       python raid_prices.py --dry --html   (also write raid-consumables.html to open in a browser)
       python raid_prices.py                (build the page, upload it and post to Discord)
@@ -12,7 +15,12 @@ Run:  python raid_prices.py --dry          (preview the Discord post in the term
 import base64, calendar, csv, io, json, os, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME, REGION = "forever", "us"
+GAME = os.environ.get("TSM_GAME", "forever").strip() or "forever"   # forever, classic, mop or retail
+REGION = os.environ.get("TSM_REGION", "us").strip() or "us"
+ON_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
+STATE_DIR = os.environ.get("STATE_DIR", "").strip() or HERE        # where the Discord message id and last update are kept
+PAGE_FILE = os.environ.get("PAGE_FILE", "").strip() or "raid-consumables.html"
+META = os.path.join(STATE_DIR, "tsm_last_update.json")
 REALM = os.environ.get("TSM_REALM", "").strip(" \t\r\n\"'")
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL", "").strip(" \t\r\n\"'")   # ignore stray spaces or quotes
 PRICE_COLUMN, FALLBACK_COLUMN = "minBuyout", "marketValue"   # market value is used when nothing is listed
@@ -38,15 +46,49 @@ RECIPES = {
     "Stoneshield": (13455, {13423: 3, 10620: 1, 8925: 1}),
 }
 
-def load_rows():
-    fresh = os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < MAX_AGE
-    if not fresh:
-        req = urllib.request.Request(URL, headers=HDR)
-        text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8-sig")
+def read_meta():
+    try:
+        return json.load(open(META, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def write_meta(**kw):
+    meta = read_meta()
+    meta.update({k: v for k, v in kw.items() if v})
+    os.makedirs(os.path.dirname(META), exist_ok=True)
+    with open(META, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=1, sort_keys=True)
+
+
+def load_rows(conditional=True):
+    """The realm's TSM file. TSM asks for one download per data update, so a cached copy younger than 3 hours is
+    reused, and otherwise the request says what we already have and TSM answers 'not modified' if nothing is new.
+    Returns None when there is no new file and no cached copy (on GitHub, where nothing is cached)."""
+    fresh = os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < MAX_AGE and not ON_GITHUB
+    if fresh:
+        text = open(CACHE, encoding="utf-8").read()
+        return list(csv.reader(io.StringIO(text)))
+    meta, hdr = (read_meta() if conditional else {}), dict(HDR)
+    if meta.get("etag"):
+        hdr["If-None-Match"] = meta["etag"]
+    if meta.get("lastModified"):
+        hdr["If-Modified-Since"] = meta["lastModified"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL, headers=hdr), timeout=30) as r:
+            text = r.read().decode("utf-8-sig")
+            write_meta(etag=r.headers.get("ETag"), lastModified=r.headers.get("Last-Modified"))
+    except urllib.error.HTTPError as e:
+        if e.code != 304:
+            raise
+        if ON_GITHUB or not os.path.exists(CACHE):
+            return None
+        os.utime(CACHE)
+        text = open(CACHE, encoding="utf-8").read()
+        return list(csv.reader(io.StringIO(text)))
+    if not ON_GITHUB:
         with open(CACHE, "w", encoding="utf-8") as f:
             f.write(text)
-    else:
-        text = open(CACHE, encoding="utf-8").read()
     return list(csv.reader(io.StringIO(text)))
 
 
@@ -462,6 +504,9 @@ BUFFS = [
     ("Soulstone", "self resurrection", ["Warlock"], None, "Goblin Jumper Cables XL (Engineering)"),
 ]
 CLASSES = ["Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"]
+# The standard WoW class colours, as Blizzard's UI and Wowhead use them.
+CLASS_COLORS = {"Druid": "#ff7c0a", "Hunter": "#aad372", "Mage": "#3fc7eb", "Paladin": "#f48cba", "Priest": "#ffffff",
+                "Rogue": "#fff468", "Shaman": "#0070dd", "Warlock": "#8788ee", "Warrior": "#c69b6d"}
 PAGE_URL = os.environ.get("RAID_PAGE_URL", "").strip(" \t\r\n\"'")
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip(" \t\r\n\"'")          # fine-grained token, Contents: read and write, this repo only
 GH_REPO = os.environ.get("GITHUB_REPO", "").strip(" \t\r\n\"'/")           # yourname/yourrepo
@@ -566,7 +611,8 @@ def role_data(prices, estimated):
         cls = []
         for cl in classes:
             mins, exs = build(cl["min"], cl["ex"])
-            cls.append({"id": cl["id"], "n": cl["n"], "who": cl["who"], "items": mins + exs,
+            base = "Hunter" if rid == "hunter" else cl["n"]
+            cls.append({"id": cl["id"], "n": cl["n"], "who": cl["who"], "cc": CLASS_COLORS[base], "items": mins + exs,
                         "min": js_items(mins, prices, estimated, False), "ex": js_items(exs, prices, estimated, True),
                         "su": setups_for(cl, mins, exs)})
         data.append({"id": rid, "n": rn, "ic": icon, "c": "#%06x" % color, "cls": cls})
@@ -582,7 +628,7 @@ def role_data(prices, estimated):
             row["cp"] = [C[camp]["label"], C[camp]["note"].split(".")[0], c[1] if c else C[camp]["ids"][0],
                          round(c[0] / 10000, 4) if c else None]
         buffs.append(row)
-    data.append({"id": "raid", "n": "Raid", "ic": "🏕️", "c": "#c9a227", "raid": 1, "buffs": buffs, "classes": CLASSES,
+    data.append({"id": "raid", "n": "Raid", "ic": "🏕️", "c": "#c9a227", "raid": 1, "buffs": buffs, "classes": CLASSES, "cc": CLASS_COLORS,
                  "cls": [{"id": "kit", "n": "Raid kit", "who": "Campfire, repairs, buff stand-ins and cures", "items": rx,
                           "min": [], "ex": js_items(rx, prices, estimated, True), "su": rsu}]})
     return data
@@ -655,7 +701,11 @@ def github_upload(local_path, remote="index.html"):
     return True
 
 
-STATE = os.path.join(HERE, "discord_message_id.txt")
+STATE = os.path.join(STATE_DIR, "discord_message_id.txt")
+if not os.path.exists(STATE) and os.environ.get("DISCORD_MESSAGE_ID", "").strip().isdigit():
+    # first run on GitHub: carry on editing the message the PC script posted
+    os.makedirs(STATE_DIR, exist_ok=True)
+    open(STATE, "w").write(os.environ["DISCORD_MESSAGE_ID"].strip())
 
 
 def multipart(payload, filename, data):
@@ -708,6 +758,7 @@ def send(embeds, file=None, note=""):
         print("Posting the cards without the file instead.")
         res = call(WEBHOOK + "?wait=true", payload)
     if len(batches) == 1:
+        os.makedirs(STATE_DIR, exist_ok=True)
         open(STATE, "w").write(str(res.get("id", "")))
     for extra in batches[1:]:
         time.sleep(1)
@@ -751,7 +802,13 @@ def discord_lines(data, prices, estimated, page, notes):
 if __name__ == "__main__":
     if not REALM:
         sys.exit("Set TSM_REALM to your realm slug first.")
-    rows = load_rows()
+    if ON_GITHUB and not WEBHOOK:
+        sys.exit("Add the DISCORD_WEBHOOK_URL secret in the repo's Settings > Secrets and variables > Actions first.")
+    force = "--force" in sys.argv or os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
+    rows = load_rows(conditional=not force)
+    if rows is None:
+        print("TradeSkillMaster has no new data since the last run, nothing to do.")
+        sys.exit(0)
     prices, estimated = read_prices(rows)
     head = [h.strip().lower() for h in rows[0]]
     stamp = rows[1][head.index("updatedat")].replace("T", " ").replace("Z", " UTC") if "updatedat" in head else ""
@@ -760,9 +817,13 @@ if __name__ == "__main__":
         when = f"<t:{ts}:f> (<t:{ts}:R>)"          # Discord shows this in each reader's own time zone
     except ValueError:
         when = stamp
+    scan = rows[1][head.index("updatedat")] if "updatedat" in head and len(rows) > 1 else ""
+    if ON_GITHUB and not force and scan and scan == read_meta().get("updatedAt"):
+        print(f"Same TradeSkillMaster scan as last run ({scan}), nothing to do.")
+        sys.exit(0)
     data = role_data(prices, estimated)
     if "--html" in sys.argv and ("--dry" in sys.argv or not WEBHOOK):
-        write_html(data, stamp)
+        write_html(data, stamp, PAGE_FILE)
     owner, _, repo = GH_REPO.partition("/")
     page = PAGE_URL or (f"https://{owner.lower()}.github.io/{repo}/" if GH_REPO else "")
     notes = set()
@@ -785,9 +846,9 @@ if __name__ == "__main__":
             print("\n=== " + e["title"] + " ===\n" + e["description"].replace("```", ""))
         print("\nchars per embed:", [size_of(e) for e in embeds], "(must stay under 4096 for the description)")
     else:
-        path = write_html(data, stamp)
-        uploaded = False
-        if GH_TOKEN and GH_REPO:
+        path = write_html(data, stamp, PAGE_FILE)
+        uploaded = ON_GITHUB          # on GitHub the workflow commits the page itself
+        if GH_TOKEN and GH_REPO and not ON_GITHUB:
             try:
                 uploaded = github_upload(path)
             except (urllib.error.URLError, OSError) as e:
@@ -800,3 +861,4 @@ if __name__ == "__main__":
         note = f"Prices updated {when}. " + (f"Open the calculator: {page}" if attachment is None else
                                               "Download the attached file and open it in your browser to tick what you use.")
         send(embeds, attachment, note)
+        write_meta(updatedAt=scan)

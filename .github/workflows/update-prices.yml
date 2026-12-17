@@ -1,0 +1,52 @@
+name: Update prices
+
+# Every 3 hours: download the realm's TradeSkillMaster prices if they changed,
+# rebuild the page, commit it, and edit the Discord message.
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # minute 17 of every third hour (UTC); GitHub may start it a few minutes late
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and update Discord even if TradeSkillMaster has no new data"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # lets the run commit the page and its notes
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the page and update Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_MESSAGE_ID: ${{ vars.DISCORD_MESSAGE_ID }}
+          TSM_GAME: ${{ vars.TSM_GAME || 'forever' }}
+          TSM_REGION: ${{ vars.TSM_REGION || 'us' }}
+          TSM_REALM: ${{ vars.TSM_REALM || 'pvp-horde' }}
+          GITHUB_REPO: ${{ github.repository }}
+          STATE_DIR: ${{ github.workspace }}/state
+          PAGE_FILE: ${{ github.workspace }}/index.html
+          FORCE: ${{ inputs.force }}
+        run: python3 src/raid_prices.py
+
+      - name: Save the page and notes
+        run: |
+          git add index.html state
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update prices"
+          git push
