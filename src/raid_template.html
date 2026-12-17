@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WoW Forever Raid Consumables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#121212;--panel:#1b1b1b;--panel2:#222;--ink:#e8e2d2;--mut:#9a9383;--gold:#e0b04a;--line:#363229;--in:#111;--warn:#f0a060;--good:#4cd137;--star:#e8c547;
+box-sizing:border-box;color-scheme:dark}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg) radial-gradient(1200px 400px at 50% -100px,#2a2216 0,transparent 70%) no-repeat;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 16px 40px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font:700 clamp(24px,5vw,36px) Georgia,"Times New Roman",serif;color:var(--gold);margin:6px 0 0;text-align:center;letter-spacing:.5px;text-shadow:0 2px 12px #0008}
+.sub{text-align:center;color:var(--mut);margin:4px 0 16px}
+a{color:inherit}
+/* role tabs */
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 14px}
+.tab{appearance:none;background:var(--panel);color:var(--mut);border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:10px 10px 4px 4px;padding:9px 4px 8px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab .ti{font-size:22px;line-height:1.1}
+.tab b{font-size:13px;font-weight:600}
+.tab:hover{color:var(--ink);border-bottom-color:var(--c)}
+.tab.on{color:var(--ink);background:var(--panel2);border-color:var(--c);border-bottom-width:3px}
+.tab.on b{color:var(--c)}
+details.how{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;color:var(--mut);font-size:13.5px}
+details.how summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.how p{margin:8px 0 2px}
+/* role panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;overflow:clip}
+.sum{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:#171717ee;backdrop-filter:blur(6px);padding:10px 14px;border-bottom:1px solid var(--line)}
+.sum h2{margin:0;font:700 24px Georgia,"Times New Roman",serif;color:var(--c)}
+.who{color:var(--mut);font-size:13px}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(92px,1fr));gap:8px;flex:1 1 320px;max-width:480px}
+.tot div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center}
+.tot b{display:block;font-size:17px;color:var(--c)}
+.tot span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.msg{padding:0 14px}
+.nb{color:var(--warn);font-size:12.5px;margin-top:6px;min-height:0}
+.sv{color:var(--gold);font-size:13px;margin:6px 0 0}
+.su{padding:12px 14px 2px}
+.su h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.su .hint{color:var(--mut);font-size:12.5px}
+.sug{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}
+.suc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column}
+.suc.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.suc b{display:block}
+.suc .sup{font-size:19px;font-weight:700;color:var(--c);margin-top:2px}
+.per{display:flex;align-items:center;justify-content:center;gap:0;margin:0 0 12px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.per span{margin-right:10px}
+.pb{appearance:none;font:inherit;font-size:13px;cursor:pointer;background:var(--panel);color:var(--mut);border:1px solid var(--line);padding:6px 14px}
+.pb:first-of-type{border-radius:16px 0 0 16px}
+.pb:last-of-type{border-radius:0 16px 16px 0;border-left:0}
+.pb.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.pb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.suc .swp{font-size:12px;color:var(--mut)}
+.suc p{margin:5px 0 8px;font-size:12.5px;color:var(--mut);flex:1}
+.use{appearance:none;font:inherit;font-size:12.5px;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.use:hover{border-color:var(--c);color:var(--c)}
+.suc.on .use{border-color:var(--c);color:var(--c)}
+.cat{margin:14px 0 0}
+.ch{display:flex;align-items:baseline;gap:10px;padding:7px 14px;background:linear-gradient(90deg,#2b2417,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;list-style:none;user-select:none}
+.ch::-webkit-details-marker{display:none}
+.ch:before{content:"▾";color:var(--gold);width:12px;flex:none}
+details.cat:not([open])>.ch:before{content:"▸"}
+.ch:hover h3{color:#f3cd78}
+.ch .ks{margin-left:auto;font-style:normal;color:var(--ink);font-size:12.5px;white-space:nowrap}
+details.cat:not([open])>.ch{border-bottom-color:transparent}
+.ch h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.ch span{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);text-align:left;font-weight:600;padding:6px 6px 3px}
+th.r{text-align:right}
+th.sg,td.sg{text-align:center;color:var(--mut);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid #2a2721;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr td:first-child{padding-left:14px}
+tr td:last-child{padding-right:14px}
+td small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+td small.cr{color:var(--gold)}
+td small.sw{color:var(--mut);font-style:italic}
+td.q{white-space:nowrap;color:var(--mut)}
+td.c{text-align:right;white-space:nowrap;font-weight:600}
+tr.np td.c{color:var(--warn)}
+tr.off td{opacity:.42}
+tr.rp td:first-child .nm{text-decoration:line-through}
+.nm a{text-decoration:underline dotted;text-underline-offset:3px}
+.nm a:hover{color:var(--gold)}
+input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;vertical-align:-3px;margin:0 6px 0 0}
+input,select{box-sizing:border-box;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit}
+input[type=number]{width:98px}
+input.qi{width:60px}
+input:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.bd{font-size:11px;border-radius:4px;padding:2px 6px;white-space:nowrap;border:1px solid;display:inline-block}
+.bd.min{color:#5fe04a;border-color:#2f6b27;background:#14240f}
+.bd.alt{color:#4fd1c5;border-color:#1f5f5a;background:#0f2423}
+.bd.def{color:#6cb4ff;border-color:#27527f;background:#0f1d2b}
+.bd.up{color:#ff9466;border-color:#7a3d22;background:#2a1710}
+.bd.mana{color:#b99aff;border-color:#4f3a85;background:#1c1530}
+.bd.opt{color:#aaa393;border-color:#4a463c;background:#1f1e1a}
+td.pr{white-space:nowrap}
+tr.t-alt td:first-child{padding-left:30px}
+tr.t-alt td:first-child:before{content:"↳";color:var(--mut);margin-right:6px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px 2px;font-size:12.5px;color:var(--mut)}
+.chip{appearance:none;font:inherit;cursor:pointer;background:none;padding:0;border:0}
+.chip .bd{opacity:1}
+.chip.off .bd{opacity:.35;text-decoration:line-through}
+.chip.lock{cursor:default}
+.est{font-size:10px;background:var(--line);color:var(--ink);border-radius:4px;padding:0 4px;margin-left:5px}
+@media (max-width:700px){
+body{padding:10px 10px 30px}
+.tabs{gap:4px}
+.tab{padding:7px 2px 6px;border-radius:8px 8px 3px 3px}
+.tab .ti{font-size:19px}
+.tab b{font-size:11px}
+.sum{padding:8px 10px}
+.sum h2{font-size:20px}
+.sum>div:first-child{display:none}
+.tot{flex-basis:100%;max-width:none;gap:6px}
+.tot div{padding:3px 4px}
+.tot b{font-size:15px}
+.tot span{font-size:9.5px;letter-spacing:.4px}
+.msg{padding:0 10px}
+.ch{padding:6px 10px;flex-wrap:wrap;gap:2px 10px}
+thead{display:none}
+table,tbody{display:block}
+tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:4px 8px;padding:10px;border-bottom:1px solid #2a2721}
+tr:last-child{border-bottom:0}
+td{border:0;padding:0;display:block;min-width:0}
+input[type=number]{min-width:0}
+tr td:first-child{grid-column:1/-1;padding-left:0}
+tr td:last-child{padding-right:0}
+td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);text-align:left;font-weight:400}
+td.sg,td.q,td.c{text-align:left}
+td.pr{grid-column:1/-1;padding-bottom:2px}
+td.pr:before{display:none}
+td.c{font-weight:700}
+td.sg,td.c{align-self:end;padding-bottom:7px}
+input[type=number]{width:100%}
+}
+/* class picker */
+.cls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 12px;color:var(--mut);font-size:13px}
+.cls>span{margin-right:4px}
+.cb{appearance:none;font:inherit;font-size:13.5px;cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:5px 14px 5px;line-height:1.2;text-align:left}
+.cb small{display:block;font-size:10.5px;color:var(--mut)}
+.cb:hover{border-color:var(--c)}
+.cb.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
+.cb.on small{color:#111c}
+.cb:focus-visible,.hb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sum h2 .rn{font:400 14px system-ui,sans-serif;color:var(--mut);margin-left:4px}
+.tot.one{grid-template-columns:minmax(140px,1fr);max-width:220px}
+/* raid buffs */
+.bf{padding:12px 14px 2px}
+.bf h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.bf .hint{color:var(--mut);font-size:12.5px}
+.hv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;color:var(--mut);font-size:12.5px}
+.hb{appearance:none;font:inherit;font-size:12.5px;cursor:pointer;background:var(--panel2);color:var(--mut);border:1px dashed var(--line);border-radius:14px;padding:3px 10px;text-decoration:line-through}
+.hb.on{color:var(--ink);border:1px solid var(--c);text-decoration:none}
+.bt td{vertical-align:top}
+.bt tr.mis td{background:#2a1a10}
+.bt tr.mis td:first-child b{color:var(--warn)}
+.mut{color:var(--mut)}
+.bd.camp{color:#e8c547;border-color:#6b5a1f;background:#231d0c}
+.bd.rep{color:#c0c0c0;border-color:#4d4d4d;background:#1d1d1d}
+.bd.buff{color:#f0b8ff;border-color:#6a3a7a;background:#231327}
+.bd.cure{color:#7fe0a0;border-color:#2c6a43;background:#0f2417}
+.bd.util{color:#9fd3ff;border-color:#2e5a7d;background:#0f1d29}
+.bd.prot{color:#ff8a7a;border-color:#7a2e25;background:#2a110e}
+.hide-camp tr.t-camp.off,.hide-rep tr.t-rep.off,.hide-buff tr.t-buff.off,.hide-cure tr.t-cure.off,.hide-util tr.t-util.off,.hide-prot tr.t-prot.off{display:none}
+@media (max-width:700px){.tab b{font-size:10px}.cb{font-size:12.5px;padding:4px 10px}.bt tr{grid-template-columns:1fr 1fr}.bt td:first-child{grid-column:1/-1}}
+footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;max-width:760px}
+.hide-alt tr.t-alt.off{display:none}
+.hide-def tr.t-def.off{display:none}
+.hide-up tr.t-up.off{display:none}
+.hide-mana tr.t-mana.off{display:none}
+.hide-opt tr.t-opt.off{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>WoW Forever: Raid Consumables</h1>
+<p class="sub">Pick your role, then your class · 3-hour night · Hyjal Summit and Barrow Deeps</p>
+<div class="per" id="per" role="group" aria-label="Cost period"><span>Show costs</span><button type="button" class="pb on" data-w="1">Per raid</button><button type="button" class="pb" data-w="2">Per week (2 raids)</button></div>
+<nav class="tabs" id="tabs"></nav>
+<details class="how"><summary>How this works</summary>
+<p><b>Your class:</b> pick a role at the top, then your class under it. Each class shows the items Wowhead lists for it, from a light kit up to full min-max. The <b>Raid</b> tab has the things one person brings for everyone (campfire, camp buffs, repairs), which raid buffs you are missing, and cures like anti-venom, bandages and tourniquets.</p>
+<p><b>Minimum per raid:</b> 1 flask, 5 of your main elixir, 20 food and 6 weapon buffs. That is what the ★ Minimum rows start with. Potions and explosives are extras; when you tick one the page suggests 5. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them.</p>
+<p><b>Setups:</b> Light is a flask, food, a weapon buff and a potion, with no elixirs. Minimum adds your main elixir and drops the potion. Full min-max is every buff that stacks, with potions. Press a setup to tick exactly those items.</p>
+<p><b>Priority:</b> ★ Minimum is the kit for every attempt. ⇄ Alternative swaps out a minimum item and sits right under it. 🛡 Defensive adds health or armor. ⚔ Damage boost (✚ Healing boost for healers) adds output. 💧 Mana helps your mana last. Minor optimization costs a lot for a small gain. Items of the same buff type do not stack, so ticking one unticks the other. Tap a priority above the items to hide the ones you do not care about.</p>
+<p>Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Without elixirs” is what you spend if you skip them, and “per wipe” is one rebuff of elixirs and food. The switch at the top doubles the totals bar and the setup cards for two raids a week. Orange means no price yet: type one in, or leave it out.</p></details>
+<main id="grid"></main>
+<footer>Pricing data from <a href="https://tradeskillmaster.com">TradeSkillMaster</a> · prices as of __STAMP__ (cheapest listing). Item lists from the Wowhead WoW Forever class guides. Flasks last 2 hours, elixirs 1 hour, food 15 minutes, weapon buffs 30 minutes. “est” means nothing is listed, so the market value is shown; “free” means you make it yourself. The +20 food recipes need an Iron Oven. Craft costs use the cheapest listed materials, so farming your own herbs saves more.</footer>
+</div>
+<script>
+var WK=1;
+var KQ=__KQ__;
+var R=__DATA__;
+var TL=__TL__,TO={min:0,alt:1,def:2,up:3,mana:4,opt:5,camp:6,rep:7,buff:8,cure:9,util:10,prot:11};
+var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["fd","🍖","Food and drink","One food buff, plus the Chili and one drink. Food lasts 15 minutes and is lost on death."],["wp","🗡️","Weapon buffs","Stones and oils last 30 minutes and survive death."],["po","💧","Potions and runes","Potions share a 2 minute cooldown. Runes and healthstones share another."],["bm","💣","Explosives","Share a 1 minute cooldown. Some need Engineering."],
+["ck","🔥","Campfire kits","The fire you place the camp objects around. Needs Cooking."],["cp","🏕️","Camp objects","Need the profession to place. Everyone who sits by the fire for a minute gets the buff."],["rs","🔧","Repair and engineering","Items one person carries for the raid."],["sc","📜","Buff scrolls","Weaker stand-ins for a missing class buff. Last 30 minutes."],["cu","🩹","Cures and bandages","Remove a poison, disease or bleed, or heal yourself."],["ut","🧭","Utility potions","Share the 2 minute potion cooldown."],["pr","🔥","Protection potions","Absorb one school of magic. Share the 2 minute potion cooldown."]];
+// one panel per class; the role tabs pick the role, the class buttons pick the class
+var P=[],SEL={};
+R.forEach(function(r){r.cls.forEach(function(c){c.cid=c.id;c.id=r.id+"-"+c.id;c.role=r;c.c=r.c;c.ic=r.ic;P.push(c);
+c.min.forEach(function(m){m.on=1;m.tg="min"});c.ex.forEach(function(m){m.tg=m.tg||"up"});
+// the raid tab has no minimum, so it opens on the middle setup (campfire, repair and 4 buffs)
+if(!c.min.length&&c.su&&c.su[1])c.ex.forEach(function(m){m.on=c.su[1].i.indexOf(m.n)>=0?1:0})})});
+function tl(tg,r){return tg==="up"&&r.role.id==="healer"?"✚ Healing boost":TL[tg]}
+function fmt(g){var c=Math.round(g*10000),G=Math.floor(c/10000),S=Math.floor(c%10000/100),C=c%100,o=[];
+if(G)o.push(G+"g");if(S||(G&&C))o.push(S+"s");if(C&&!G)o.push(C+"c");return o.length?o.join(" "):"0g"}
+function qd(m){return m.q!=null?m.q:KQ[m.k]}
+function wh(id,t){return '<a href="https://www.wowhead.com/forever/item='+id+'" target="_blank" rel="noopener">'+t+'</a>'}
+function nm(m){return m.lk.map(function(a){return wh(a[1],a[0])}).join(' / ')}
+function row(m,r,s,i){var id=r.id+s+i,q=qd(m),at=' data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"';
+var sw=(s==="ex"&&m.rep!=null)?'<small class="sw">Swaps out '+r.min[m.rep].n+(m.req?', needs '+m.req+' (ticks it for you)':'')+'</small>':(m.par?'<small class="sw">'+(m.req?'Needs '+m.req+(m.in==="wp"?' as your weapon buff':'')+' (ticks it for you)':'Same buff type as '+m.par+', pick one')+'</small>':'');
+return '<tr id="r'+id+'"><td><input type="checkbox"'+at+(m.on?' checked':'')+'><span class="nm">'+nm(m)+'</span>'+(m.est?'<span class="est">est</span>':'')+(m.fr?'<span class="est">free</span>':'')+'<small>'+m.t+'</small>'+sw+(m.cr!=null?'<small class="cr" id="s'+id+'"></small>':'')+'</td><td class="pr" data-l="Priority"><span class="bd '+m.tg+'">'+tl(m.tg,r)+'</span></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q"'+at+'></td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p"'+at+'></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
+function chips(r){var seen={},o='<div class="flt">Show:';
+r.min.concat(r.ex).forEach(function(m){seen[m.tg]=1});
+Object.keys(TO).forEach(function(k){if(seen[k])o+=' <button type="button" class="chip'+(k==="min"?' lock':'')+'" data-c="'+k+'" data-r="'+r.id+'"'+(k==="min"?' disabled title="Always shown"':'')+'><span class="bd '+k+'">'+tl(k,r)+'</span></button>'});
+return o+'</div>'}
+function setups(r){if(!r.su||!r.su.length)return "";
+var o='<div class="su"><h3>Compare setups</h3><div class="hint">Press a setup to tick exactly those items. Costs use your quantities and prices.</div><div class="sug">';
+r.su.forEach(function(s,i){o+='<div class="suc" id="su'+r.id+i+'"><b>'+s.n+'</b><div class="sup" id="sp'+r.id+i+'">—</div><div class="swp" id="sw'+r.id+i+'"></div><p>'+s.d+'</p><button type="button" class="use" data-r="'+r.id+'" data-u="'+i+'">Use this setup</button></div>'});
+return o+'</div></div>'}
+function buffs(r){var o='<div class="bf"><h3>Raid buffs</h3><div class="hint">Untick a class you are missing to see what covers its buffs. Camp objects need the profession to place; everyone by the fire gets the buff.</div><div class="hv" id="hv">In the raid:';
+r.classes.forEach(function(c){o+=' <button type="button" class="hb on" data-h="'+c+'">'+c+'</button>'});
+o+='</div><div class="nb" id="bfm"></div><table class="bt"><thead><tr><th>Buff</th><th>From</th><th>Camp object</th><th>Other stand-in</th></tr></thead><tbody>';
+r.buffs.forEach(function(b,i){o+='<tr id="bf'+i+'"><td><b>'+b.b+'</b><small>'+b.w+'</small></td><td data-l="From">'+b.cl.join(", ")+'</td><td data-l="Camp object">'+(b.cp?wh(b.cp[2],b.cp[0])+'<small>'+b.cp[1]+(b.cp[3]!=null?' · '+fmt(b.cp[3]):'')+'</small>':'<span class="mut">none</span>')+'</td><td data-l="Other stand-in">'+(b.s||'<span class="mut">none</span>')+'</td></tr>'});
+return o+'</tbody></table></div>'}
+var tabs="",h="";
+R.forEach(function(r){
+tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><span class="ti">'+r.ic+'</span><b>'+r.n+'</b></button>';
+if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
+r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
+P.forEach(function(r){var rd=r.role.raid;
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+chips(r);
+CATS.forEach(function(c){var list=[],rows="";
+r.min.forEach(function(m,i){if(m.k!==c[0])return;list.push([m,"min",i]);
+r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
+var rest=[];r.ex.forEach(function(x,j){if(x.rep==null&&(x.in||x.k)===c[0])rest.push([x,"ex",j])});
+rest.sort(function(a,b){return TO[a[0].tg]-TO[b[0].tg]});
+var kids=rest.filter(function(x){return x[0].par});kids.forEach(function(k){rest.splice(rest.indexOf(k),1)});
+list=list.concat(rest);
+kids.forEach(function(k){var at=-1;list.forEach(function(y,n){if(y[0].n===k[0].par)at=n});var pos=at+1;while(pos<list.length&&list[pos][0].par===k[0].par)pos++;list.splice(at<0?list.length:pos,0,k)});
+list.forEach(function(x){rows+=row(x[0],r,x[1],x[2])});
+if(!rows)return;
+h+='<details class="cat"'+(rd||c[0]!=="bm"?' open':'')+'><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
+h+='</section>'});
+document.getElementById("tabs").innerHTML=tabs;
+document.getElementById("grid").innerHTML=h;
+function find(id){return P.filter(function(x){return x.id===id})[0]}
+function show(id){var p=find(id);if(!p){var r=R.filter(function(x){return x.id===id})[0]||R[0];p=find(SEL[r.id]||r.cls[0].id)}
+SEL[p.role.id]=p.id;
+P.forEach(function(x){document.getElementById("p"+x.id).hidden=x!==p});
+R.forEach(function(r){var e=document.getElementById("cl"+r.id);if(e)e.hidden=r!==p.role});
+[].forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.dataset.t===p.role.id)});
+[].forEach.call(document.querySelectorAll(".cb"),function(b){b.classList.toggle("on",b.dataset.p===p.id)});
+try{history.replaceState(null,"","#"+(p.role.cls.length>1?p.id:p.role.id))}catch(e){}}
+function fromHash(){show((location.hash||"").slice(1).toLowerCase())}
+document.getElementById("grid").addEventListener("click",function(e){var cb=e.target.closest(".cb");if(cb){show(cb.dataset.p);return}
+var hb=e.target.closest(".hb");if(hb){hb.classList.toggle("on");buffCheck();return}
+var u=e.target.closest(".use");
+if(u){var r=find(u.dataset.r),s=r.su[+u.dataset.u];
+r.min.forEach(function(m){m.on=s.i.indexOf(m.n)>=0?1:0});r.ex.forEach(function(m){m.on=s.i.indexOf(m.n)>=0?1:0});
+[].forEach.call(document.getElementById("p"+r.id).querySelectorAll("input[type=checkbox]"),function(cb){cb.checked=!!r[cb.dataset.s][+cb.dataset.i].on});
+calc();return}
+var b=e.target.closest(".chip");if(!b||b.disabled)return;
+var pn=document.getElementById("p"+b.dataset.r),off=b.classList.toggle("off");pn.classList.toggle("hide-"+b.dataset.c,off)});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)show(b.dataset.t)});
+window.addEventListener("hashchange",fromHash);
+function buffCheck(){var rr=R.filter(function(x){return x.raid})[0];if(!rr)return;var have={},miss=[];
+[].forEach.call(document.querySelectorAll(".hb.on"),function(b){have[b.dataset.h]=1});
+rr.buffs.forEach(function(b,i){var m=!b.cl.some(function(c){return have[c]});document.getElementById("bf"+i).classList.toggle("mis",m);
+if(m)miss.push(b.b+(b.cp?" → "+b.cp[0]:(b.s?" → "+b.s:"")))});
+document.getElementById("bfm").textContent=miss.length?"Missing: "+miss.join(" · "):""}
+function setText(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+function calc(){
+P.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0,save=0,cs={},ac={};
+r.ex.forEach(function(m){if(m.on&&m.rep!=null)rep[m.rep]=1});
+function add(m,s,i){var q=+qd(m)||0;
+var c=document.getElementById("c"+r.id+s+i),tr=document.getElementById("r"+r.id+s+i),act=s==="min"?(!rep[i]&&!!m.on):!!m.on;
+tr.className=((s==="min"&&rep[i])?"rp off":(!m.on?"off":""))+(m.p==null&&act?" np":"")+" t-"+m.tg;
+c.textContent=m.p==null?"—":fmt(m.p*q);
+var sv=document.getElementById("s"+r.id+s+i);
+if(sv){if(m.p==null||m.cr==null)sv.textContent="";else{var df=m.p-m.cr;
+sv.textContent=df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
+if(act&&df>0)save+=df*q}}
+var ck=m.in||m.k;if(!act)return;ac[ck]=(ac[ck]||0)+1;if(m.p==null){un++;return}
+cs[ck]=(cs[ck]||0)+m.p*q;raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
+r.min.forEach(function(m,i){add(m,"min",i)});r.ex.forEach(function(m,i){add(m,"ex",i)});
+CATS.forEach(function(c){setText("k"+r.id+c[0],ac[c[0]]?ac[c[0]]+" selected · "+fmt(cs[c[0]]||0):"none selected")});
+if(r.su&&r.su.length){var act={},na=0;r.min.forEach(function(m,i){if(m.on&&!rep[i]){act[m.n]=1;na++}});r.ex.forEach(function(m){if(m.on){act[m.n]=1;na++}});
+r.su.forEach(function(s,i){var sr=0,sw=0,ms=0;
+r.min.concat(r.ex).forEach(function(m){if(s.i.indexOf(m.n)<0)return;if(m.p==null){ms=1;return}var q=+qd(m)||0;sr+=m.p*q;if(m.k==="el"||m.k==="fd")sw+=m.p});
+setText("sp"+r.id+i,(ms?"≥ ":"")+fmt(sr*WK)+(WK>1?" per week":" per raid"));
+setText("sw"+r.id+i,r.role.raid?"":fmt(sw)+" per wipe (elixirs and food)");
+var same=na===s.i.length&&s.i.every(function(n){return act[n]});
+document.getElementById("su"+r.id+i).classList.toggle("on",same)})}
+setText("a"+r.id,(un?"≥ ":"")+fmt(raid*WK));
+var pl=document.querySelector("#p"+r.id+" .pl");if(pl)pl.textContent=r.role.raid?(WK>1?"Ticked, per week":"Ticked, per raid"):(WK>1?"Per week":"Per raid");
+setText("d"+r.id,(un?"≥ ":"")+fmt((raid-el)*WK));
+setText("b"+r.id,(un?"≥ ":"")+fmt(wipe));
+setText("v"+r.id,save>0?"Crafting instead of buying saves about "+fmt(save)+" on what you have ticked (needs Alchemy and the recipes; materials bought from the AH).":"");
+setText("n"+r.id,un?un+" active item"+(un>1?"s":"")+" still need a price, so totals are a floor.":"")})}
+document.addEventListener("input",function(e){var t=e.target,d=t.dataset;
+if(d&&d.f){var m=find(d.r)[d.s][+d.i],v=parseFloat(t.value);
+if(d.f==="p")m.p=isNaN(v)?null:v;else m.q=isNaN(v)?0:v}calc()});
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset;
+if(t.type==="checkbox"&&d.r){var r=find(d.r),m=r[d.s][+d.i];m.on=t.checked;
+function sync(){r.ex.forEach(function(o,j){document.querySelector('input[type=checkbox][data-r="'+r.id+'"][data-s="ex"][data-i="'+j+'"]').checked=!!o.on})}
+function one(x){r.ex.forEach(function(o){if(o!==x&&x.g&&o.g===x.g)o.on=false})}
+if(d.s==="ex"&&m.on){one(m);r.ex.forEach(function(o){if(o!==m&&((m.cf&&m.cf.indexOf(o.n)>=0)||(o.cf&&o.cf.indexOf(m.n)>=0)))o.on=false});if(m.req){r.ex.forEach(function(o){if(o.n===m.req){o.on=true;one(o);r.ex.forEach(function(z){if(z!==o&&z.cf&&z.cf.indexOf(o.n)>=0)z.on=false})}})}}
+if(d.s==="ex"){r.ex.forEach(function(o){if(o.on&&o.req&&!r.ex.some(function(q){return q.n===o.req&&q.on}))o.on=false});sync()}}
+calc()});
+try{[].forEach.call(document.querySelectorAll("time[datetime]"),function(e){var d=new Date(e.getAttribute("datetime"));
+if(!isNaN(d))e.textContent=d.toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})})}catch(e){}
+document.getElementById("per").addEventListener("click",function(e){var b=e.target.closest(".pb");if(!b)return;WK=+b.dataset.w;[].forEach.call(document.querySelectorAll(".pb"),function(x){x.classList.toggle("on",x===b)});calc()});
+fromHash();calc();buffCheck();
+</script>
+</body>
+</html>
