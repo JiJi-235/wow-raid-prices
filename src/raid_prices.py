@@ -462,6 +462,9 @@ BUFFS = [
     ("Soulstone", "self resurrection", ["Warlock"], None, "Goblin Jumper Cables XL (Engineering)"),
 ]
 CLASSES = ["Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"]
+# The standard WoW class colours, as Blizzard's UI and Wowhead use them.
+CLASS_COLORS = {"Druid": "#ff7c0a", "Hunter": "#aad372", "Mage": "#3fc7eb", "Paladin": "#f48cba", "Priest": "#ffffff",
+                "Rogue": "#fff468", "Shaman": "#0070dd", "Warlock": "#8788ee", "Warrior": "#c69b6d"}
 PAGE_URL = os.environ.get("RAID_PAGE_URL", "").strip(" \t\r\n\"'")
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip(" \t\r\n\"'")          # fine-grained token, Contents: read and write, this repo only
 GH_REPO = os.environ.get("GITHUB_REPO", "").strip(" \t\r\n\"'/")           # yourname/yourrepo
@@ -566,7 +569,8 @@ def role_data(prices, estimated):
         cls = []
         for cl in classes:
             mins, exs = build(cl["min"], cl["ex"])
-            cls.append({"id": cl["id"], "n": cl["n"], "who": cl["who"], "items": mins + exs,
+            base = "Hunter" if rid == "hunter" else cl["n"]
+            cls.append({"id": cl["id"], "n": cl["n"], "who": cl["who"], "cc": CLASS_COLORS[base], "items": mins + exs,
                         "min": js_items(mins, prices, estimated, False), "ex": js_items(exs, prices, estimated, True),
                         "su": setups_for(cl, mins, exs)})
         data.append({"id": rid, "n": rn, "ic": icon, "c": "#%06x" % color, "cls": cls})
@@ -582,7 +586,7 @@ def role_data(prices, estimated):
             row["cp"] = [C[camp]["label"], C[camp]["note"].split(".")[0], c[1] if c else C[camp]["ids"][0],
                          round(c[0] / 10000, 4) if c else None]
         buffs.append(row)
-    data.append({"id": "raid", "n": "Raid", "ic": "🏕️", "c": "#c9a227", "raid": 1, "buffs": buffs, "classes": CLASSES,
+    data.append({"id": "raid", "n": "Raid", "ic": "🏕️", "c": "#c9a227", "raid": 1, "buffs": buffs, "classes": CLASSES, "cc": CLASS_COLORS,
                  "cls": [{"id": "kit", "n": "Raid kit", "who": "Campfire, repairs, buff stand-ins and cures", "items": rx,
                           "min": [], "ex": js_items(rx, prices, estimated, True), "su": rsu}]})
     return data

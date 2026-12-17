@@ -143,9 +143,10 @@ input[type=number]{width:100%}
 .cls>span{margin-right:4px}
 .cb{appearance:none;font:inherit;font-size:13.5px;cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:5px 14px 5px;line-height:1.2;text-align:left}
 .cb small{display:block;font-size:10.5px;color:var(--mut)}
-.cb:hover{border-color:var(--c)}
-.cb.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
-.cb.on small{color:#111c}
+.cb{border-left:4px solid var(--k,var(--c))}
+.cb:hover{border-color:var(--k,var(--c))}
+.cb.on{background:var(--k,var(--c));border-color:var(--k,var(--c));color:var(--kt,#111);font-weight:700}
+.cb.on small{color:inherit;opacity:.8}
 .cb:focus-visible,.hb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sum h2 .rn{font:400 14px system-ui,sans-serif;color:var(--mut);margin-left:4px}
 .tot.one{grid-template-columns:minmax(140px,1fr);max-width:220px}
@@ -155,7 +156,7 @@ input[type=number]{width:100%}
 .bf .hint{color:var(--mut);font-size:12.5px}
 .hv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;color:var(--mut);font-size:12.5px}
 .hb{appearance:none;font:inherit;font-size:12.5px;cursor:pointer;background:var(--panel2);color:var(--mut);border:1px dashed var(--line);border-radius:14px;padding:3px 10px;text-decoration:line-through}
-.hb.on{color:var(--ink);border:1px solid var(--c);text-decoration:none}
+.hb.on{color:var(--k,var(--ink));border:1px solid var(--k,var(--c));text-decoration:none}
 .bt td{vertical-align:top}
 .bt tr.mis td{background:#2a1a10}
 .bt tr.mis td:first-child b{color:var(--warn)}
@@ -200,10 +201,13 @@ var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death
 ["ck","🔥","Campfire kits","The fire you place the camp objects around. Needs Cooking."],["cp","🏕️","Camp objects","Need the profession to place. Everyone who sits by the fire for a minute gets the buff."],["rs","🔧","Repair and engineering","Items one person carries for the raid."],["sc","📜","Buff scrolls","Weaker stand-ins for a missing class buff. Last 30 minutes."],["cu","🩹","Cures and bandages","Remove a poison, disease or bleed, or heal yourself."],["ut","🧭","Utility potions","Share the 2 minute potion cooldown."],["pr","🔥","Protection potions","Absorb one school of magic. Share the 2 minute potion cooldown."]];
 // one panel per class; the role tabs pick the role, the class buttons pick the class
 var P=[],SEL={};
-R.forEach(function(r){r.cls.forEach(function(c){c.cid=c.id;c.id=r.id+"-"+c.id;c.role=r;c.c=r.c;c.ic=r.ic;P.push(c);
+R.forEach(function(r){r.cls.forEach(function(c){c.cid=c.id;c.id=r.id+"-"+c.id;c.role=r;c.c=c.cc?txt(c.cc):r.c;c.ic=r.ic;P.push(c);
 c.min.forEach(function(m){m.on=1;m.tg="min"});c.ex.forEach(function(m){m.tg=m.tg||"up"});
 // the raid tab has no minimum, so it opens on the middle setup (campfire, repair and 4 buffs)
 if(!c.min.length&&c.su&&c.su[1])c.ex.forEach(function(m){m.on=c.su[1].i.indexOf(m.n)>=0?1:0})})});
+// a dark class colour (Shaman blue) is lifted a little when it is used for text on the dark panel
+function txt(h){if(ink(h)==="#111")return h;var n=parseInt(h.slice(1),16),m=function(v){return Math.round(v+(255-v)*0.25)};return "#"+((1<<24)+(m(n>>16&255)<<16)+(m(n>>8&255)<<8)+m(n&255)).toString(16).slice(1)}
+function ink(h){var n=parseInt(h.slice(1),16),l=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)},L=0.2126*l(n>>16&255)+0.7152*l(n>>8&255)+0.0722*l(n&255);return L>0.18?"#111":"#fff"}
 function tl(tg,r){return tg==="up"&&r.role.id==="healer"?"✚ Healing boost":TL[tg]}
 function fmt(g){var c=Math.round(g*10000),G=Math.floor(c/10000),S=Math.floor(c%10000/100),C=c%100,o=[];
 if(G)o.push(G+"g");if(S||(G&&C))o.push(S+"s");if(C&&!G)o.push(C+"c");return o.length?o.join(" "):"0g"}
@@ -222,7 +226,7 @@ var o='<div class="su"><h3>Compare setups</h3><div class="hint">Press a setup to
 r.su.forEach(function(s,i){o+='<div class="suc" id="su'+r.id+i+'"><b>'+s.n+'</b><div class="sup" id="sp'+r.id+i+'">—</div><div class="swp" id="sw'+r.id+i+'"></div><p>'+s.d+'</p><button type="button" class="use" data-r="'+r.id+'" data-u="'+i+'">Use this setup</button></div>'});
 return o+'</div></div>'}
 function buffs(r){var o='<div class="bf"><h3>Raid buffs</h3><div class="hint">Untick a class you are missing to see what covers its buffs. Camp objects need the profession to place; everyone by the fire gets the buff.</div><div class="hv" id="hv">In the raid:';
-r.classes.forEach(function(c){o+=' <button type="button" class="hb on" data-h="'+c+'">'+c+'</button>'});
+r.classes.forEach(function(c){o+=' <button type="button" class="hb on" data-h="'+c+'" style="--k:'+((r.cc||(r.role&&r.role.cc)||{})[c]||'#c9a227')+'">'+c+'</button>'});
 o+='</div><div class="nb" id="bfm"></div><table class="bt"><thead><tr><th>Buff</th><th>From</th><th>Camp object</th><th>Other stand-in</th></tr></thead><tbody>';
 r.buffs.forEach(function(b,i){o+='<tr id="bf'+i+'"><td><b>'+b.b+'</b><small>'+b.w+'</small></td><td data-l="From">'+b.cl.join(", ")+'</td><td data-l="Camp object">'+(b.cp?wh(b.cp[2],b.cp[0])+'<small>'+b.cp[1]+(b.cp[3]!=null?' · '+fmt(b.cp[3]):'')+'</small>':'<span class="mut">none</span>')+'</td><td data-l="Other stand-in">'+(b.s||'<span class="mut">none</span>')+'</td></tr>'});
 return o+'</tbody></table></div>'}
@@ -230,7 +234,7 @@ var tabs="",h="";
 R.forEach(function(r){
 tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><span class="ti">'+r.ic+'</span><b>'+r.n+'</b></button>';
 if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
-r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
+r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'" style="--k:'+(c.cc||r.c)+';--kt:'+ink(c.cc||r.c)+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
 P.forEach(function(r){var rd=r.role.raid;
 h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+chips(r);
 CATS.forEach(function(c){var list=[],rows="";
