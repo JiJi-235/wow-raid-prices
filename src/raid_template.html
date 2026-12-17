@@ -150,6 +150,31 @@ input[type=number]{width:100%}
 .cb:focus-visible,.hb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sum h2 .rn{font:400 14px system-ui,sans-serif;color:var(--mut);margin-left:4px}
 .tot.one{grid-template-columns:minmax(140px,1fr);max-width:220px}
+/* pick-one boxes: flask, food, weapon buff */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:12px 14px 2px}
+.pkb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pkh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pkh h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.pkh span{color:var(--mut);font-size:12px}
+.pkh em{margin-left:auto;font-style:normal;font-weight:700;color:var(--c);white-space:nowrap}
+.pko{display:flex;flex-direction:column;gap:2px;max-height:230px;overflow:auto}
+.pko label{display:flex;align-items:baseline;gap:6px;padding:3px 4px;border-radius:6px;cursor:pointer;font-size:13.5px}
+.pko label:hover{background:#ffffff0a}
+.pko label.on{background:#ffffff12}
+.pko input[type=radio]{accent-color:var(--gold);margin:0;flex:none;align-self:center}
+.pko .nm{flex:1;min-width:0}
+.pko .pp{color:var(--mut);font-size:12px;white-space:nowrap}
+.pko label.none{color:var(--mut)}
+.pkf{border-top:1px solid #2a2721;padding-top:6px;font-size:12px;color:var(--mut)}
+.pkf small{display:block}
+.pkf small.cr{color:var(--gold)}
+.pki{display:flex;gap:8px;align-items:end;margin-top:6px}
+.pki label{display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.pki input.qi{width:60px}
+.pki input[type=number]:not(.qi){width:84px}
+.pki b{margin-left:auto;font-size:15px;color:var(--ink);white-space:nowrap;padding-bottom:5px}
+.pkb.np .pki b{color:var(--warn)}
+.est.qs{background:#3a2f14;color:#f3cd78}
 /* raid buffs */
 .bf{padding:12px 14px 2px}
 .bf h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
@@ -197,12 +222,15 @@ var WK=1;
 var KQ=__KQ__;
 var R=__DATA__;
 var TL=__TL__,TO={min:0,alt:1,def:2,up:3,mana:4,opt:5,camp:6,rep:7,buff:8,cure:9,util:10,prot:11};
-var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["fd","🍖","Food and drink","One food buff, plus the Chili and one drink. Food lasts 15 minutes and is lost on death."],["wp","🗡️","Weapon buffs","Stones and oils last 30 minutes and survive death."],["po","💧","Potions and runes","Potions share a 2 minute cooldown. Runes and healthstones share another."],["bm","💣","Explosives","Share a 1 minute cooldown. Some need Engineering."],
+var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["po","💧","Potions and runes","Potions share a 2 minute cooldown. Runes and healthstones share another."],["fd","🍖","Food and drink extras","These stack with your food: Dragonbreath Chili and one drink."],["wp","🗡️","Weapon extras","These stack with your weapon buff, like an off-hand poison, arrows or a spellstone."],["bm","💣","Explosives","Share a 1 minute cooldown. Some need Engineering."],
 ["ck","🔥","Campfire kits","The fire you place the camp objects around. Needs Cooking."],["cp","🏕️","Camp objects","Need the profession to place. Everyone who sits by the fire for a minute gets the buff."],["rs","🔧","Repair and engineering","Items one person carries for the raid."],["sc","📜","Buff scrolls","Weaker stand-ins for a missing class buff. Last 30 minutes."],["cu","🩹","Cures and bandages","Remove a poison, disease or bleed, or heal yourself."],["ut","🧭","Utility potions","Share the 2 minute potion cooldown."],["pr","🔥","Protection potions","Absorb one school of magic. Share the 2 minute potion cooldown."]];
+// pick one: these sit side by side in small boxes above the big lists
+var BOX=[["fl","🧪","Flask","One at a time. Lasts 2 hours, survives death."],["fd","🍖","Food","One food buff. Lasts 15 minutes."],["wp","🗡️","Weapon buff","Stones and oils last 30 minutes."]];
 // one panel per class; the role tabs pick the role, the class buttons pick the class
 var P=[],SEL={};
 R.forEach(function(r){r.cls.forEach(function(c){c.cid=c.id;c.id=r.id+"-"+c.id;c.role=r;c.c=c.cc?txt(c.cc):r.c;c.ic=r.ic;P.push(c);
 c.min.forEach(function(m){m.on=1;m.tg="min"});c.ex.forEach(function(m){m.tg=m.tg||"up"});
+BOX.forEach(function(b){c.min.forEach(function(m,i){if(m.k!==b[0])return;m.bx=b[0];c.ex.forEach(function(x){if(x.rep===i)x.bx=b[0]})})});
 // the raid tab has no minimum, so it opens on the middle setup (campfire, repair and 4 buffs)
 if(!c.min.length&&c.su&&c.su[1])c.ex.forEach(function(m){m.on=c.su[1].i.indexOf(m.n)>=0?1:0})})});
 // a dark class colour (Shaman blue) is lifted a little when it is used for text on the dark panel
@@ -216,9 +244,26 @@ function wh(id,t){return '<a href="https://www.wowhead.com/forever/item='+id+'" 
 function nm(m){return m.lk.map(function(a){return wh(a[1],a[0])}).join(' / ')}
 function row(m,r,s,i){var id=r.id+s+i,q=qd(m),at=' data-r="'+r.id+'" data-s="'+s+'" data-i="'+i+'"';
 var sw=(s==="ex"&&m.rep!=null)?'<small class="sw">Swaps out '+r.min[m.rep].n+(m.req?', needs '+m.req+' (ticks it for you)':'')+'</small>':(m.par?'<small class="sw">'+(m.req?'Needs '+m.req+(m.in==="wp"?' as your weapon buff':'')+' (ticks it for you)':'Same buff type as '+m.par+', pick one')+'</small>':'');
-return '<tr id="r'+id+'"><td><input type="checkbox"'+at+(m.on?' checked':'')+'><span class="nm">'+nm(m)+'</span>'+(m.est?'<span class="est">est</span>':'')+(m.fr?'<span class="est">free</span>':'')+'<small>'+m.t+'</small>'+sw+(m.cr!=null?'<small class="cr" id="s'+id+'"></small>':'')+'</td><td class="pr" data-l="Priority"><span class="bd '+m.tg+'">'+tl(m.tg,r)+'</span></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q"'+at+'></td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p"'+at+'></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
+return '<tr id="r'+id+'"><td><input type="checkbox"'+at+(m.on?' checked':'')+'><span class="nm">'+nm(m)+'</span>'+(m.est?'<span class="est">est</span>':'')+(m.fr?'<span class="est">free</span>':'')+(m.qs?'<span class="est qs">quest</span>':'')+'<small>'+m.t+'</small>'+sw+(m.cr!=null?'<small class="cr" id="s'+id+'"></small>':'')+'</td><td class="pr" data-l="Priority"><span class="bd '+m.tg+'">'+tl(m.tg,r)+'</span></td><td class="sg" data-l="Suggested">'+q+'</td><td class="q" data-l="Your qty"><input class="qi" type="number" min="0" value="'+q+'" data-f="q"'+at+'></td><td data-l="Price (g)"><input type="number" step="0.01" min="0" placeholder="gold" value="'+(m.p==null?'':m.p)+'" data-f="p"'+at+'></td><td class="c" data-l="Cost" id="c'+id+'">—</td></tr>'}
+function boxes(r){var o="";
+BOX.forEach(function(b){var mi=-1;r.min.forEach(function(m,i){if(m.bx===b[0])mi=i});if(mi<0)return;
+var nm0='o'+r.id+b[0],opts=[["min",mi,r.min[mi]]];r.ex.forEach(function(x,j){if(x.rep===mi)opts.push(["ex",j,x])});
+o+='<div class="pkb" id="bx'+r.id+b[0]+'"><div class="pkh"><h3>'+b[1]+' '+b[2]+'</h3><span>Pick one</span><em id="k'+r.id+'b'+b[0]+'"></em></div><div class="pko">';
+opts.forEach(function(x){var m=x[2];o+='<label id="bo'+r.id+x[0]+x[1]+'" title="'+m.t.replace(/"/g,"&quot;")+'"><input type="radio" name="'+nm0+'" data-r="'+r.id+'" data-s="'+x[0]+'" data-i="'+x[1]+'" data-b="'+b[0]+'" data-m="'+mi+'"><span class="nm">'+nm(m)+(m.est?'<span class="est">est</span>':'')+(m.qs?'<span class="est qs">quest</span>':'')+'</span><span class="pp" id="bp'+r.id+x[0]+x[1]+'"></span></label>'});
+o+='<label class="none"><input type="radio" name="'+nm0+'" data-r="'+r.id+'" data-b="'+b[0]+'" data-m="'+mi+'" data-n="1"><span class="nm">None</span></label></div>';
+o+='<div class="pkf"><small id="bt'+r.id+b[0]+'"></small><small class="cr" id="bc'+r.id+b[0]+'"></small><div class="pki"><label>Qty<input class="qi" type="number" min="0" data-f="q" data-r="'+r.id+'" id="bq'+r.id+b[0]+'"></label><label>Price (g)<input type="number" step="0.01" min="0" placeholder="gold" data-f="p" data-r="'+r.id+'" id="bg'+r.id+b[0]+'"></label><b id="bk'+r.id+b[0]+'">—</b></div></div></div>'});
+return o?'<div class="pk">'+o+'</div>':""}
+// which option a box has picked: an extra that swaps out the minimum, the minimum itself, or nothing
+function pick(r,mi){var s=null;r.ex.forEach(function(x,j){if(x.rep===mi&&x.on&&!s)s=["ex",j,x]});return s||(r.min[mi].on?["min",mi,r.min[mi]]:null)}
+// put the radios, ticks and box inputs back in line with what is selected
+function sync(r){var pn=document.getElementById("p"+r.id);
+[].forEach.call(pn.querySelectorAll("input[type=checkbox]"),function(cb){cb.checked=!!r[cb.dataset.s][+cb.dataset.i].on});
+r.min.forEach(function(m,mi){if(!m.bx)return;var p=pick(r,mi),b=m.bx;
+[].forEach.call(pn.querySelectorAll('input[type=radio][data-b="'+b+'"]'),function(rd){var on=p?(rd.dataset.s===p[0]&&+rd.dataset.i===p[1]):!!rd.dataset.n;rd.checked=on;rd.parentNode.classList.toggle("on",on)});
+[["bq"+r.id+b,"q"],["bg"+r.id+b,"p"]].forEach(function(f){var e=document.getElementById(f[0]);e.disabled=!p;
+if(p){e.dataset.s=p[0];e.dataset.i=p[1]}if(document.activeElement!==e)e.value=!p?"":f[1]==="q"?qd(p[2]):(p[2].p==null?"":p[2].p)})})}
 function chips(r){var seen={},o='<div class="flt">Show:';
-r.min.concat(r.ex).forEach(function(m){seen[m.tg]=1});
+r.min.concat(r.ex).forEach(function(m){if(!m.bx)seen[m.tg]=1});
 Object.keys(TO).forEach(function(k){if(seen[k])o+=' <button type="button" class="chip'+(k==="min"?' lock':'')+'" data-c="'+k+'" data-r="'+r.id+'"'+(k==="min"?' disabled title="Always shown"':'')+'><span class="bd '+k+'">'+tl(k,r)+'</span></button>'});
 return o+'</div>'}
 function setups(r){if(!r.su||!r.su.length)return "";
@@ -236,11 +281,11 @@ tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><
 if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
 r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'" style="--k:'+(c.cc||r.c)+';--kt:'+ink(c.cc||r.c)+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
 P.forEach(function(r){var rd=r.role.raid;
-h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+chips(r);
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
 CATS.forEach(function(c){var list=[],rows="";
-r.min.forEach(function(m,i){if(m.k!==c[0])return;list.push([m,"min",i]);
+r.min.forEach(function(m,i){if(m.k!==c[0]||m.bx)return;list.push([m,"min",i]);
 r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
-var rest=[];r.ex.forEach(function(x,j){if(x.rep==null&&(x.in||x.k)===c[0])rest.push([x,"ex",j])});
+var rest=[];r.ex.forEach(function(x,j){if(x.rep==null&&!x.bx&&(x.in||x.k)===c[0])rest.push([x,"ex",j])});
 rest.sort(function(a,b){return TO[a[0].tg]-TO[b[0].tg]});
 var kids=rest.filter(function(x){return x[0].par});kids.forEach(function(k){rest.splice(rest.indexOf(k),1)});
 list=list.concat(rest);
@@ -265,8 +310,7 @@ var hb=e.target.closest(".hb");if(hb){hb.classList.toggle("on");buffCheck();retu
 var u=e.target.closest(".use");
 if(u){var r=find(u.dataset.r),s=r.su[+u.dataset.u];
 r.min.forEach(function(m){m.on=s.i.indexOf(m.n)>=0?1:0});r.ex.forEach(function(m){m.on=s.i.indexOf(m.n)>=0?1:0});
-[].forEach.call(document.getElementById("p"+r.id).querySelectorAll("input[type=checkbox]"),function(cb){cb.checked=!!r[cb.dataset.s][+cb.dataset.i].on});
-calc();return}
+sync(r);calc();return}
 var b=e.target.closest(".chip");if(!b||b.disabled)return;
 var pn=document.getElementById("p"+b.dataset.r),off=b.classList.toggle("off");pn.classList.toggle("hide-"+b.dataset.c,off)});
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)show(b.dataset.t)});
@@ -282,16 +326,23 @@ P.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0,save=0,cs={},ac={};
 r.ex.forEach(function(m){if(m.on&&m.rep!=null)rep[m.rep]=1});
 function add(m,s,i){var q=+qd(m)||0;
 var c=document.getElementById("c"+r.id+s+i),tr=document.getElementById("r"+r.id+s+i),act=s==="min"?(!rep[i]&&!!m.on):!!m.on;
-tr.className=((s==="min"&&rep[i])?"rp off":(!m.on?"off":""))+(m.p==null&&act?" np":"")+" t-"+m.tg;
-c.textContent=m.p==null?"—":fmt(m.p*q);
-var sv=document.getElementById("s"+r.id+s+i);
-if(sv){if(m.p==null||m.cr==null)sv.textContent="";else{var df=m.p-m.cr;
-sv.textContent=df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
-if(act&&df>0)save+=df*q}}
-var ck=m.in||m.k;if(!act)return;ac[ck]=(ac[ck]||0)+1;if(m.p==null){un++;return}
+if(tr)tr.className=((s==="min"&&rep[i])?"rp off":(!m.on?"off":""))+(m.p==null&&act?" np":"")+" t-"+m.tg;
+if(c)c.textContent=m.p==null?"—":fmt(m.p*q);
+var bp=document.getElementById("bp"+r.id+s+i);if(bp)bp.textContent=m.p==null?"no price":fmt(m.p);
+var sv=document.getElementById("s"+r.id+s+i),df=(m.p==null||m.cr==null)?null:m.p-m.cr;
+if(sv)sv.textContent=df==null?"":df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
+if(act&&df>0)save+=df*q;
+var ck=m.bx?"b"+m.bx:(m.in||m.k);if(!act)return;ac[ck]=(ac[ck]||0)+1;if(m.p==null){un++;return}
 cs[ck]=(cs[ck]||0)+m.p*q;raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
 r.min.forEach(function(m,i){add(m,"min",i)});r.ex.forEach(function(m,i){add(m,"ex",i)});
 CATS.forEach(function(c){setText("k"+r.id+c[0],ac[c[0]]?ac[c[0]]+" selected · "+fmt(cs[c[0]]||0):"none selected")});
+r.min.forEach(function(m,mi){if(!m.bx)return;var p=pick(r,mi),b=m.bx,x=p&&p[2],q=x?+qd(x)||0:0,bx=document.getElementById("bx"+r.id+b);if(!bx)return;
+bx.classList.toggle("np",!!x&&x.p==null);
+setText("k"+r.id+"b"+b,!x?"none":x.p==null?"no price":fmt(x.p*q));
+setText("bk"+r.id+b,!x?"—":x.p==null?"no price":fmt(x.p*q));
+setText("bt"+r.id+b,x?x.t:"Nothing picked.");
+var df=(!x||x.p==null||x.cr==null)?null:x.p-x.cr;
+setText("bc"+r.id+b,df==null?"":df>0?"Craft: "+fmt(x.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(x.cr)+" each, buying is cheaper")});
 if(r.su&&r.su.length){var act={},na=0;r.min.forEach(function(m,i){if(m.on&&!rep[i]){act[m.n]=1;na++}});r.ex.forEach(function(m){if(m.on){act[m.n]=1;na++}});
 r.su.forEach(function(s,i){var sr=0,sw=0,ms=0;
 r.min.concat(r.ex).forEach(function(m){if(s.i.indexOf(m.n)<0)return;if(m.p==null){ms=1;return}var q=+qd(m)||0;sr+=m.p*q;if(m.k==="el"||m.k==="fd")sw+=m.p});
@@ -309,16 +360,22 @@ document.addEventListener("input",function(e){var t=e.target,d=t.dataset;
 if(d&&d.f){var m=find(d.r)[d.s][+d.i],v=parseFloat(t.value);
 if(d.f==="p")m.p=isNaN(v)?null:v;else m.q=isNaN(v)?0:v}calc()});
 document.addEventListener("change",function(e){var t=e.target,d=t.dataset;
-if(t.type==="checkbox"&&d.r){var r=find(d.r),m=r[d.s][+d.i];m.on=t.checked;
-function sync(){r.ex.forEach(function(o,j){document.querySelector('input[type=checkbox][data-r="'+r.id+'"][data-s="ex"][data-i="'+j+'"]').checked=!!o.on})}
+if(!d||!d.r||(t.type!=="checkbox"&&t.type!=="radio"))return;
+var r=find(d.r);
 function one(x){r.ex.forEach(function(o){if(o!==x&&x.g&&o.g===x.g)o.on=false})}
-if(d.s==="ex"&&m.on){one(m);r.ex.forEach(function(o){if(o!==m&&((m.cf&&m.cf.indexOf(o.n)>=0)||(o.cf&&o.cf.indexOf(m.n)>=0)))o.on=false});if(m.req){r.ex.forEach(function(o){if(o.n===m.req){o.on=true;one(o);r.ex.forEach(function(z){if(z!==o&&z.cf&&z.cf.indexOf(o.n)>=0)z.on=false})}})}}
-if(d.s==="ex"){r.ex.forEach(function(o){if(o.on&&o.req&&!r.ex.some(function(q){return q.n===o.req&&q.on}))o.on=false});sync()}}
-calc()});
+function tick(m){m.on=true;one(m);r.ex.forEach(function(o){if(o!==m&&((m.cf&&m.cf.indexOf(o.n)>=0)||(o.cf&&o.cf.indexOf(m.n)>=0)))o.on=false});
+if(m.req){r.ex.forEach(function(o){if(o.n===m.req){o.on=true;one(o);r.ex.forEach(function(z){if(z!==o&&((z.cf&&z.cf.indexOf(o.n)>=0)||(z.rep!=null&&z.rep===o.rep)))z.on=false})}})}}
+if(t.type==="radio"){var mi=+d.m;
+r.ex.forEach(function(x){if(x.rep===mi)x.on=false});
+if(d.n)r.min[mi].on=0;else{r.min[mi].on=1;if(d.s==="ex")tick(r.ex[+d.i])}}
+else{var m=r[d.s][+d.i];if(t.checked&&d.s==="ex")tick(m);else m.on=t.checked}
+// anything that needs an item that is no longer picked comes off too
+r.ex.forEach(function(o){if(o.on&&o.req&&!r.ex.some(function(q){return q.n===o.req&&q.on}))o.on=false});
+sync(r);calc()});
 try{[].forEach.call(document.querySelectorAll("time[datetime]"),function(e){var d=new Date(e.getAttribute("datetime"));
 if(!isNaN(d))e.textContent=d.toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})})}catch(e){}
 document.getElementById("per").addEventListener("click",function(e){var b=e.target.closest(".pb");if(!b)return;WK=+b.dataset.w;[].forEach.call(document.querySelectorAll(".pb"),function(x){x.classList.toggle("on",x===b)});calc()});
-fromHash();calc();buffCheck();
+P.forEach(sync);fromHash();calc();buffCheck();
 </script>
 </body>
 </html>
