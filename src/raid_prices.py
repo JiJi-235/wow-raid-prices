@@ -214,13 +214,13 @@ K("wicked", "Elixir of Wicked Regeneration", [250336], "el", "mana and health re
 K("cleric", "Greater Cleric's Elixir", [250333], "el", "+40 healing", "up", ["heal"])
 K("scrollcat", "Scroll of Cat Familiar", [277493], "el", "+12 Int, Wowhead lists it for Mages", "opt", ["catfam"])
 K("scrollprot", "Scroll of Protection IV", [10305], "el", "armor, Wowhead lists it for Mages", "def", ["scrollarmor"])
-# Blasted Lands buffs: one quest turn-in gives one item (unique, so you carry one of each).
+# Blasted Lands buffs: each repeatable quest turn-in gives one item (unique, so you carry one of each).
 # Priced from the quest parts on the AH, see QUESTS below. One guide says only one can be active at a time.
-QN = " Priced from the quest parts: "
+QN = " Repeatable quest, priced from the parts: "
 K("roids", "R.O.I.D.S.", [8410], "el", "+25 Strength for 1 hour, from Bloodmage Drazial." + QN + "3 Snickerfang Jowl, 2 Blasted Boar Lung, 1 Scorpok Pincer.", "up", ["bl"], q=1)
 K("scorpok", "Ground Scorpok Assay", [8412], "el", "+25 Agility for 1 hour, from Bloodmage Drazial." + QN + "3 Scorpok Pincer, 2 Vulture Gizzard, 1 Blasted Boar Lung.", "up", ["bl"], q=1)
 K("lungjuice", "Lung Juice Cocktail", [8411], "el", "+25 Stamina for 1 hour, from Bloodmage Drazial." + QN + "3 Blasted Boar Lung, 2 Scorpok Pincer, 1 Basilisk Brain.", "def", ["bl"], q=1)
-K("cortex", "Cerebral Cortex Compound", [8423], "el", "+25 Intellect for 1 hour, from Bloodmage Lynnore." + QN + "10 Basilisk Brain, 2 Vulture Gizzard.", "up", ["bl"], q=1)
+K("cortex", "Cerebral Cortex Compound", [8423], "el", "+25 Intellect for 1 hour, from Bloodmage Lynnore." + QN + "10 Basilisk Brain, 2 Vulture Gizzard.", "mana", ["bl"], q=1)
 K("gizzard", "Gizzard Gum", [8424], "el", "+25 Spirit for 1 hour, from Bloodmage Lynnore." + QN + "10 Vulture Gizzard, 2 Snickerfang Jowl.", "mana", ["bl"], q=1)
 # quest reward -> parts handed in (item id: count). Parts: 8391 Snickerfang Jowl, 8392 Blasted Boar Lung,
 # 8393 Scorpok Pincer, 8394 Basilisk Brain, 8396 Vulture Gizzard. Checked on outof.games (Forever) and gamingcy.
@@ -474,6 +474,25 @@ K("pnature", "Greater Nature Protection Potion", [13458], "pr", "absorbs nature 
 K("pshadow", "Greater Shadow Protection Potion", [13459], "pr", "absorbs shadow damage", "prot")
 K("parcane", "Greater Arcane Protection Potion", [13461], "pr", "absorbs arcane damage", "prot")
 K("pholy", "Greater Holy Protection Potion", [13460], "pr", "absorbs holy damage." + NOAH, "prot")
+
+# Blasted Lands buffs: any class can do the quests, and they are repeatable. Each class gets the ones that help it,
+# in this order; only one can be active at a time, so the page shows them as pick-one.
+BL_FOR = {
+ "tank": {"*": ["lungjuice", "roids", "scorpok"]},
+ "melee": {"warrior": ["roids", "scorpok", "lungjuice"], "rogue": ["scorpok", "roids", "lungjuice"],
+           "druid": ["scorpok", "roids", "lungjuice"]},
+ "hybrid": {"shaman": ["roids", "scorpok", "cortex", "lungjuice"], "paladin": ["roids", "scorpok", "cortex", "lungjuice"]},
+ "hunter": {"*": ["scorpok", "cortex", "lungjuice"]},
+ "caster": {"*": ["cortex", "lungjuice"], "spriest": ["cortex", "gizzard", "lungjuice"]},
+ "healer": {"*": ["cortex", "gizzard", "lungjuice"], "paladin": ["cortex", "lungjuice"]},
+}
+for _rid, _rn, _ic, _col, _classes in ROLES:
+    for _cl in _classes:
+        _want = BL_FOR[_rid].get(_cl["id"], BL_FOR[_rid]["*"] if "*" in BL_FOR[_rid] else [])
+        _rest = [k for k in _cl["ex"] if C.get(k, {}).get("groups") != {"bl"}]
+        _at = next((i for i, k in enumerate(_cl["ex"]) if k in _want), len(_rest))
+        _at = min(_at, len(_rest))
+        _cl["ex"] = _rest[:_at] + _want + _rest[_at:]
 
 RAID_ITEMS = ["kit1", "kit2", "kit3", "repairbot", "reagentbot", "chair", "lute", "fishbowl", "lodestone", "wheel", "candle",
               "manawell", "banner", "firstaid", "feast", "toxin", "fieldbot", "cables", "dummy",
