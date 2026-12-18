@@ -11,7 +11,8 @@ box-sizing:border-box;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:inherit}
 body{margin:0;background:var(--bg) radial-gradient(1200px 400px at 50% -100px,#2a2216 0,transparent 70%) no-repeat;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 16px 40px}
-.wrap{max-width:980px;margin:0 auto}
+.wrap{max-width:1240px;margin:0 auto}
+.tabs,.cls,details.how,.per{max-width:980px;margin-left:auto;margin-right:auto}
 h1{font:700 clamp(24px,5vw,36px) Georgia,"Times New Roman",serif;color:var(--gold);margin:6px 0 0;text-align:center;letter-spacing:.5px;text-shadow:0 2px 12px #0008}
 .sub{text-align:center;color:var(--mut);margin:4px 0 16px}
 a{color:inherit}
@@ -194,24 +195,47 @@ input[type=number]{width:100%}
 .bd.prot{color:#ff8a7a;border-color:#7a2e25;background:#2a110e}
 .hide-camp tr.t-camp.off,.hide-rep tr.t-rep.off,.hide-buff tr.t-buff.off,.hide-cure tr.t-cure.off,.hide-util tr.t-util.off,.hide-prot tr.t-prot.off{display:none}
 @media (max-width:700px){.tab b{font-size:10px}.cb{font-size:12.5px;padding:4px 10px}.bt tr{grid-template-columns:1fr 1fr}.bt td:first-child{grid-column:1/-1}}
-/* your selections */
-.ovb{appearance:none;font:inherit;font-size:12.5px;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--c);border-radius:14px;padding:4px 11px;white-space:nowrap}
-.ovb:hover{background:var(--c);color:#111}
-.ovb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ov{margin:16px 14px 14px;background:var(--bg);border:1px solid var(--c);border-radius:10px;padding:10px 12px;scroll-margin-top:90px}
-.ov>h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
-.ov .hint{color:var(--mut);font-size:12.5px;margin:2px 0 6px}
+/* your selections: a sticky list beside the page on wide screens, a bar at the bottom on phones */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:0}
+.panel>*{grid-column:1}
+.panel>.ov{grid-column:2;grid-row:1/span 60;align-self:start;position:sticky;top:10px;margin:10px;border:1px solid var(--c);border-radius:10px;background:var(--bg);max-height:calc(100vh - 20px);display:flex;flex-direction:column}
+.ovh{appearance:none;font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding:10px 12px 6px;cursor:default}
+.ovh h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.ovh .ovn{color:var(--mut);font-size:12.5px}
+.ovh .ovt{margin-left:auto;font-weight:700;color:var(--c);white-space:nowrap}
+.ovh .ovx{display:none}
+.ovb2{overflow:auto;padding:0 12px 10px}
 .og{margin-top:8px}
 .og h4{margin:0 0 2px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:600}
-.oi{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #2a2721;font-size:13.5px}
+.oi{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #2a2721;font-size:13px}
 .oi:last-child{border-bottom:0}
 .oi .onm{flex:1;min-width:0}
-.oi .oq{color:var(--mut);white-space:nowrap;font-size:12.5px}
-.oi .oc{white-space:nowrap;font-weight:600;min-width:72px;text-align:right}
+.oi .oq{color:var(--mut);white-space:nowrap;font-size:12px}
+.oi .oc{white-space:nowrap;font-weight:600;text-align:right}
 .oi.np .oc{color:var(--warn)}
-.ot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
-.ot b{color:var(--c)}
-.oe{color:var(--mut);font-size:13px;margin:6px 0 0}
+.orm{appearance:none;background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:14px;padding:0 2px;line-height:1}
+.orm:hover{color:var(--warn)}
+.otl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+.otl span{color:var(--mut)}
+.otl b{text-align:right;white-space:nowrap}
+.otl b.big{color:var(--c);font-size:17px}
+.oe{color:var(--mut);font-size:12.5px;margin:6px 0 0}
+.sum .tot{display:none}
+.xh{margin:18px 14px 0;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}
+.xh small{text-transform:none;letter-spacing:0;font-size:12px;margin-left:6px}
+/* unticked rows show only name and price, so the list is easier to scan */
+tr.off td.q input,tr.off td.sg{visibility:hidden}
+@media (max-width:899px){
+.panel{display:block}
+.panel>.ov{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:14px 14px 0 0;border-width:2px 0 0;max-height:62vh;z-index:20;box-shadow:0 -8px 24px #000a;padding-bottom:env(safe-area-inset-bottom,0px)}
+.panel[hidden]>.ov{display:none}
+.ovh{cursor:pointer;padding:11px 14px}
+.ovh .ovx{display:inline;color:var(--mut);margin-left:6px}
+.ov:not(.open) .ovb2{display:none}
+.ov.open .ovx{transform:rotate(180deg)}
+body{padding-bottom:84px}
+tr.off td.sg,tr.off td.q,tr.off td.pr{display:none}
+}
 footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;max-width:760px}
 .hide-alt tr.t-alt.off{display:none}
 .hide-def tr.t-def.off{display:none}
@@ -223,14 +247,14 @@ footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;ma
 <body>
 <div class="wrap">
 <h1>WoW Forever: Raid Consumables</h1>
-<p class="sub">Pick your role, then your class · 3-hour night · Hyjal Summit and Barrow Deeps</p>
+<p class="sub">1. Pick your role and class · 2. Start from a setup · 3. Adjust · Your list builds on the right · 3-hour night · Hyjal Summit and Barrow Deeps</p>
 <div class="per" id="per" role="group" aria-label="Cost period"><span>Show costs</span><button type="button" class="pb on" data-w="1">Per raid</button><button type="button" class="pb" data-w="2">Per week (2 raids)</button></div>
 <nav class="tabs" id="tabs"></nav>
 <details class="how"><summary>How this works</summary>
 <p><b>Your class:</b> pick a role at the top, then your class under it. Each class shows the items Wowhead lists for it, from a light kit up to full min-max. The <b>Raid</b> tab has the things one person brings for everyone (campfire, camp buffs, repairs), which raid buffs you are missing, and cures like anti-venom, bandages and tourniquets.</p>
 <p><b>Minimum per raid:</b> 1 flask, 5 of your main elixir, 20 food and 6 weapon buffs. That is what the ★ Minimum rows start with. Potions and explosives are extras; when you tick one the page suggests 5. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them.</p>
 <p><b>Setups:</b> Light is a flask, food, a weapon buff and a potion, with no elixirs. Minimum adds your main elixir and drops the potion. Full min-max is every buff that stacks, with potions. Press a setup to tick exactly those items.</p>
-<p><b>Your selections:</b> the list at the bottom of each class shows everything you have ticked, grouped like the page, with your quantities and costs. The <b>Your selections ↓</b> button in the totals bar jumps to it. The Blasted Lands quest buffs like R.O.I.D.S. sit in their own extras list, and only one can be active at a time.</p>
+<p><b>Your selections:</b> the list beside the page (on a phone, the bar at the bottom; tap it to open) shows everything you have ticked, with your quantities, costs and totals. Press × to take an item off. Extras like Dragonbreath Chili, off-hand buffs and explosives sit under <b>More extras</b>; open a list to add one. The Blasted Lands quest buffs like R.O.I.D.S. sit in their own extras list, and only one can be active at a time.</p>
 <p><b>Priority:</b> ★ Minimum is the kit for every attempt. ⇄ Alternative swaps out a minimum item and sits right under it. 🛡 Defensive adds health or armor. ⚔ Damage boost (✚ Healing boost for healers) adds output. 💧 Mana helps your mana last. Minor optimization costs a lot for a small gain. Items of the same buff type do not stack, so ticking one unticks the other. Tap a priority above the items to hide the ones you do not care about.</p>
 <p>Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Without elixirs” is what you spend if you skip them, and “per wipe” is one rebuff of elixirs and food. The switch at the top doubles the totals bar and the setup cards for two raids a week. Orange means no price yet: type one in, or leave it out.</p></details>
 <main id="grid"></main>
@@ -286,7 +310,7 @@ r.min.concat(r.ex).forEach(function(m){if(!m.bx)seen[m.tg]=1});
 Object.keys(TO).forEach(function(k){if(seen[k])o+=' <button type="button" class="chip'+(k==="min"?' lock':'')+'" data-c="'+k+'" data-r="'+r.id+'"'+(k==="min"?' disabled title="Always shown"':'')+'><span class="bd '+k+'">'+tl(k,r)+'</span></button>'});
 return o+'</div>'}
 function setups(r){if(!r.su||!r.su.length)return "";
-var o='<div class="su"><h3>Compare setups</h3><div class="hint">Press a setup to tick exactly those items. Costs use your quantities and prices.</div><div class="sug">';
+var o='<div class="su"><h3>Start from a setup</h3><div class="hint">Press a setup to tick exactly those items, then change anything below. Costs use your quantities and prices.</div><div class="sug">';
 r.su.forEach(function(s,i){o+='<div class="suc" id="su'+r.id+i+'"><b>'+s.n+'</b><div class="sup" id="sp'+r.id+i+'">—</div><div class="swp" id="sw'+r.id+i+'"></div><p>'+s.d+'</p><button type="button" class="use" data-r="'+r.id+'" data-u="'+i+'">Use this setup</button></div>'});
 return o+'</div></div>'}
 function buffs(r){var o='<div class="bf"><h3>Raid buffs</h3><div class="hint">Untick a class you are missing to see what covers its buffs. Camp objects need the profession to place; everyone by the fire gets the buff.</div><div class="hv" id="hv">In the raid:';
@@ -300,7 +324,7 @@ tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><
 if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
 r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'" style="--k:'+(c.cc||r.c)+';--kt:'+ink(c.cc||r.c)+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
 P.forEach(function(r){var rd=r.role.raid;
-h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><button type="button" class="ovb" data-o="'+r.id+'">Your selections ↓</button><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
 CATS.forEach(function(c){var list=[],rows="";
 r.min.forEach(function(m,i){if(m.k!==c[0]||m.bx)return;list.push([m,"min",i]);
 r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
@@ -311,8 +335,10 @@ list=list.concat(rest);
 kids.forEach(function(k){var at=-1;list.forEach(function(y,n){if(y[0].n===k[0].par)at=n});var pos=at+1;while(pos<list.length&&list[pos][0].par===k[0].par)pos++;list.splice(at<0?list.length:pos,0,k)});
 list.forEach(function(x){rows+=row(x[0],r,x[1],x[2])});
 if(!rows)return;
-h+='<details class="cat"'+(rd||c[0]!=="bm"?' open':'')+'><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
-h+='<div class="ov" id="ov'+r.id+'"><h3>Your selections</h3><div class="hint">Everything you have ticked, with your quantities and prices for one raid.</div><div id="ol'+r.id+'"></div></div></section>'});
+var xt=!rd&&["fd","wp","qb","bm"].indexOf(c[0])>=0;
+if(xt&&!r._xh){r._xh=1;h+='<div class="xh">More extras<small>Optional buffs that stack with your kit. Open a list to add one.</small></div>'}
+h+='<details class="cat"'+(rd||!xt?' open':'')+'><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
+h+='<aside class="ov" id="ov'+r.id+'"><button type="button" class="ovh" data-o="'+r.id+'"><h3>Your selections</h3><span class="ovn" id="on'+r.id+'"></span><b class="ovt" id="ot'+r.id+'">—</b><span class="ovx">▴</span></button><div class="ovb2" id="ol'+r.id+'"></div></aside></section>'});
 document.getElementById("tabs").innerHTML=tabs;
 document.getElementById("grid").innerHTML=h;
 function find(id){return P.filter(function(x){return x.id===id})[0]}
@@ -325,7 +351,8 @@ R.forEach(function(r){var e=document.getElementById("cl"+r.id);if(e)e.hidden=r!=
 try{history.replaceState(null,"","#"+(p.role.cls.length>1?p.id:p.role.id))}catch(e){}}
 function fromHash(){show((location.hash||"").slice(1).toLowerCase())}
 document.getElementById("grid").addEventListener("click",function(e){var cb=e.target.closest(".cb");if(cb){show(cb.dataset.p);return}
-var ob=e.target.closest(".ovb");if(ob){var ov=document.getElementById("ov"+ob.dataset.o);if(ov)ov.scrollIntoView({behavior:"smooth",block:"start"});return}
+var ob=e.target.closest(".ovh");if(ob){document.getElementById("ov"+ob.dataset.o).classList.toggle("open");return}
+var rm=e.target.closest(".orm");if(rm){drop(find(rm.dataset.r),rm.dataset.s,+rm.dataset.i);return}
 var hb=e.target.closest(".hb");if(hb){hb.classList.toggle("on");buffCheck();return}
 var u=e.target.closest(".use");
 if(u){var r=find(u.dataset.r),s=r.su[+u.dataset.u];
@@ -352,7 +379,7 @@ var bp=document.getElementById("bp"+r.id+s+i);if(bp)bp.textContent=m.p==null?"no
 var sv=document.getElementById("s"+r.id+s+i),df=(m.p==null||m.cr==null)?null:m.p-m.cr;
 if(sv)sv.textContent=df==null?"":df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
 if(act&&df>0)save+=df*q;
-var ck=m.bx?"b"+m.bx:(m.in||m.k);if(!act)return;ac[ck]=(ac[ck]||0)+1;picked.push([ck,m,q]);if(m.p==null){un++;return}
+var ck=m.bx?"b"+m.bx:(m.in||m.k);if(!act)return;ac[ck]=(ac[ck]||0)+1;picked.push([ck,m,q,s,i]);if(m.p==null){un++;return}
 cs[ck]=(cs[ck]||0)+m.p*q;raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
 r.min.forEach(function(m,i){add(m,"min",i)});r.ex.forEach(function(m,i){add(m,"ex",i)});
 CATS.forEach(function(c){setText("k"+r.id+c[0],ac[c[0]]?ac[c[0]]+" selected · "+fmt(cs[c[0]]||0):"none selected")});
@@ -375,21 +402,30 @@ var pl=document.querySelector("#p"+r.id+" .pl");if(pl)pl.textContent=r.role.raid
 setText("d"+r.id,(un?"≥ ":"")+fmt((raid-el)*WK));
 setText("b"+r.id,(un?"≥ ":"")+fmt(wipe));
 setText("v"+r.id,save>0?"Crafting instead of buying saves about "+fmt(save)+" on what you have ticked (needs Alchemy and the recipes; materials bought from the AH).":"");
-overview(r,picked,raid,un);
+overview(r,picked,raid,el,wipe,un);
 setText("n"+r.id,un?un+" active item"+(un>1?"s":"")+" still need a price, so totals are a floor.":"")})}
 // the list at the bottom of each panel: what is ticked, grouped like the page, with its cost
 var OG=BOX.map(function(b){return ["b"+b[0],b[2]]}).concat(CATS.map(function(c){return [c[0],c[2]]}));
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function overview(r,picked,raid,un){var el=document.getElementById("ol"+r.id);if(!el)return;
-if(!picked.length){el.innerHTML='<p class="oe">Nothing ticked yet. Pick a setup above or tick items to build your list.</p>';return}
+function overview(r,picked,raid,el0,wipe,un){var el=document.getElementById("ol"+r.id);if(!el)return;var pre=un?"≥ ":"";
+setText("on"+r.id,picked.length?picked.length+" item"+(picked.length>1?"s":""):"none");
+setText("ot"+r.id,pre+fmt(raid*WK)+(WK>1?" / wk":""));
+if(!picked.length){el.innerHTML='<p class="oe">Nothing ticked yet. Pick a setup or tick items to build your list.</p>';return}
 var o="";OG.forEach(function(g){var its=picked.filter(function(x){return x[0]===g[0]});if(!its.length)return;
 o+='<div class="og"><h4>'+esc(g[1])+'</h4>';
-its.forEach(function(x){var m=x[1],q=x[2];o+='<div class="oi'+(m.p==null?' np':'')+'"><span class="onm">'+esc(m.n)+'</span><span class="oq">× '+q+'</span><span class="oc">'+(m.p==null?'no price':fmt(m.p*q))+'</span></div>'});
+its.forEach(function(x){var m=x[1],q=x[2];o+='<div class="oi'+(m.p==null?' np':'')+'"><span class="onm">'+esc(m.n)+'</span><span class="oq">× '+q+'</span><span class="oc">'+(m.p==null?'no price':fmt(m.p*q))+'</span><button type="button" class="orm" title="Remove" aria-label="Remove '+esc(m.n)+'" data-r="'+r.id+'" data-s="'+x[3]+'" data-i="'+x[4]+'">×</button></div>'});
 o+='</div>'});
-var pre=un?"≥ ":"";
-o+='<div class="ot"><span>'+picked.length+' item'+(picked.length>1?'s':'')+'</span><span>Per raid <b>'+pre+fmt(raid)+'</b></span>'+(WK>1?'<span>Per week (2 raids) <b>'+pre+fmt(raid*WK)+'</b></span>':'')+'</div>';
+o+='<div class="otl"><span>'+(WK>1?'Per week (2 raids)':'Per raid')+'</span><b class="big">'+pre+fmt(raid*WK)+'</b>';
+if(!r.role.raid)o+='<span>Without elixirs</span><b>'+pre+fmt((raid-el0)*WK)+'</b><span>Per wipe (elixirs and food)</span><b>'+pre+fmt(wipe)+'</b>';
+o+='</div>';
 if(un)o+='<p class="oe">'+un+' item'+(un>1?'s have':' has')+' no price yet, so the totals are a floor.</p>';
 el.innerHTML=o}
+// remove one item from the list: a pick-one box goes to None, anything else is unticked
+function drop(r,s,i){var m=r[s][i];
+if(m.bx){var mi=s==="min"?i:m.rep;r.min[mi].on=0;r.ex.forEach(function(x){if(x.rep===mi)x.on=false})}
+else if(s==="min")m.on=0;else m.on=false;
+r.ex.forEach(function(o){if(o.on&&o.req&&!r.ex.some(function(q){return q.n===o.req&&q.on}))o.on=false});
+sync(r);calc()}
 document.addEventListener("input",function(e){var t=e.target,d=t.dataset;
 if(d&&d.f){var m=find(d.r)[d.s][+d.i],v=parseFloat(t.value);
 if(d.f==="p")m.p=isNaN(v)?null:v;else m.q=isNaN(v)?0:v}calc()});
