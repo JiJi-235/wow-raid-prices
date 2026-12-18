@@ -194,6 +194,24 @@ input[type=number]{width:100%}
 .bd.prot{color:#ff8a7a;border-color:#7a2e25;background:#2a110e}
 .hide-camp tr.t-camp.off,.hide-rep tr.t-rep.off,.hide-buff tr.t-buff.off,.hide-cure tr.t-cure.off,.hide-util tr.t-util.off,.hide-prot tr.t-prot.off{display:none}
 @media (max-width:700px){.tab b{font-size:10px}.cb{font-size:12.5px;padding:4px 10px}.bt tr{grid-template-columns:1fr 1fr}.bt td:first-child{grid-column:1/-1}}
+/* your selections */
+.ovb{appearance:none;font:inherit;font-size:12.5px;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--c);border-radius:14px;padding:4px 11px;white-space:nowrap}
+.ovb:hover{background:var(--c);color:#111}
+.ovb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ov{margin:16px 14px 14px;background:var(--bg);border:1px solid var(--c);border-radius:10px;padding:10px 12px;scroll-margin-top:90px}
+.ov>h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.ov .hint{color:var(--mut);font-size:12.5px;margin:2px 0 6px}
+.og{margin-top:8px}
+.og h4{margin:0 0 2px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:600}
+.oi{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #2a2721;font-size:13.5px}
+.oi:last-child{border-bottom:0}
+.oi .onm{flex:1;min-width:0}
+.oi .oq{color:var(--mut);white-space:nowrap;font-size:12.5px}
+.oi .oc{white-space:nowrap;font-weight:600;min-width:72px;text-align:right}
+.oi.np .oc{color:var(--warn)}
+.ot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.ot b{color:var(--c)}
+.oe{color:var(--mut);font-size:13px;margin:6px 0 0}
 footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;max-width:760px}
 .hide-alt tr.t-alt.off{display:none}
 .hide-def tr.t-def.off{display:none}
@@ -212,6 +230,7 @@ footer{margin:18px auto 0;color:var(--mut);font-size:12.5px;text-align:center;ma
 <p><b>Your class:</b> pick a role at the top, then your class under it. Each class shows the items Wowhead lists for it, from a light kit up to full min-max. The <b>Raid</b> tab has the things one person brings for everyone (campfire, camp buffs, repairs), which raid buffs you are missing, and cures like anti-venom, bandages and tourniquets.</p>
 <p><b>Minimum per raid:</b> 1 flask, 5 of your main elixir, 20 food and 6 weapon buffs. That is what the ★ Minimum rows start with. Potions and explosives are extras; when you tick one the page suggests 5. Change any number to match what you will bring, untick anything you will not use, and tick extras to add them.</p>
 <p><b>Setups:</b> Light is a flask, food, a weapon buff and a potion, with no elixirs. Minimum adds your main elixir and drops the potion. Full min-max is every buff that stacks, with potions. Press a setup to tick exactly those items.</p>
+<p><b>Your selections:</b> the list at the bottom of each class shows everything you have ticked, grouped like the page, with your quantities and costs. The <b>Your selections ↓</b> button in the totals bar jumps to it. The Blasted Lands quest buffs like R.O.I.D.S. sit in their own extras list, and only one can be active at a time.</p>
 <p><b>Priority:</b> ★ Minimum is the kit for every attempt. ⇄ Alternative swaps out a minimum item and sits right under it. 🛡 Defensive adds health or armor. ⚔ Damage boost (✚ Healing boost for healers) adds output. 💧 Mana helps your mana last. Minor optimization costs a lot for a small gain. Items of the same buff type do not stack, so ticking one unticks the other. Tap a priority above the items to hide the ones you do not care about.</p>
 <p>Prices are the cheapest live listings and you can type your own (gold, 1.19 is 1g 19s). “Without elixirs” is what you spend if you skip them, and “per wipe” is one rebuff of elixirs and food. The switch at the top doubles the totals bar and the setup cards for two raids a week. Orange means no price yet: type one in, or leave it out.</p></details>
 <main id="grid"></main>
@@ -222,7 +241,7 @@ var WK=1;
 var KQ=__KQ__;
 var R=__DATA__;
 var TL=__TL__,TO={min:0,alt:1,def:2,up:3,mana:4,opt:5,camp:6,rep:7,buff:8,cure:9,util:10,prot:11};
-var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["po","💧","Potions and runes","Potions share a 2 minute cooldown. Runes and healthstones share another."],["fd","🍖","Food and drink extras","These stack with your food: Dragonbreath Chili and one drink."],["wp","🗡️","Weapon extras","These stack with your weapon buff, like an off-hand poison, arrows or a spellstone."],["bm","💣","Explosives","Share a 1 minute cooldown. Some need Engineering."],
+var CATS=[["fl","🧪","Flasks","One at a time. Lasts 2 hours and survives death."],["el","⚗️","Elixirs","One of each type. Lasts 1 hour and is lost on death."],["po","💧","Potions and runes","Potions share a 2 minute cooldown. Runes and healthstones share another."],["fd","🍖","Food and drink extras","These stack with your food: Dragonbreath Chili and one drink."],["wp","🗡️","Weapon extras","These stack with your weapon buff, like an off-hand poison, arrows or a spellstone."],["qb","🏜️","Quest buff extras","Blasted Lands quest buffs like R.O.I.D.S. Only one can be active at a time, so ticking one unticks the other."],["bm","💣","Explosives","Share a 1 minute cooldown. Some need Engineering."],
 ["ck","🔥","Campfire kits","The fire you place the camp objects around. Needs Cooking."],["cp","🏕️","Camp objects","Need the profession to place. Everyone who sits by the fire for a minute gets the buff."],["rs","🔧","Repair and engineering","Items one person carries for the raid."],["sc","📜","Buff scrolls","Weaker stand-ins for a missing class buff. Last 30 minutes."],["cu","🩹","Cures and bandages","Remove a poison, disease or bleed, or heal yourself."],["ut","🧭","Utility potions","Share the 2 minute potion cooldown."],["pr","🔥","Protection potions","Absorb one school of magic. Share the 2 minute potion cooldown."]];
 // pick one: these sit side by side in small boxes above the big lists
 var BOX=[["fl","🧪","Flask","One at a time. Lasts 2 hours, survives death."],["fd","🍖","Food","One food buff. Lasts 15 minutes."],["wp","🗡️","Weapon buff","Stones and oils last 30 minutes."]];
@@ -281,7 +300,7 @@ tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><
 if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
 r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'" style="--k:'+(c.cc||r.c)+';--kt:'+ink(c.cc||r.c)+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
 P.forEach(function(r){var rd=r.role.raid;
-h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><button type="button" class="ovb" data-o="'+r.id+'">Your selections ↓</button><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
 CATS.forEach(function(c){var list=[],rows="";
 r.min.forEach(function(m,i){if(m.k!==c[0]||m.bx)return;list.push([m,"min",i]);
 r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
@@ -293,7 +312,7 @@ kids.forEach(function(k){var at=-1;list.forEach(function(y,n){if(y[0].n===k[0].p
 list.forEach(function(x){rows+=row(x[0],r,x[1],x[2])});
 if(!rows)return;
 h+='<details class="cat"'+(rd||c[0]!=="bm"?' open':'')+'><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
-h+='</section>'});
+h+='<div class="ov" id="ov'+r.id+'"><h3>Your selections</h3><div class="hint">Everything you have ticked, with your quantities and prices for one raid.</div><div id="ol'+r.id+'"></div></div></section>'});
 document.getElementById("tabs").innerHTML=tabs;
 document.getElementById("grid").innerHTML=h;
 function find(id){return P.filter(function(x){return x.id===id})[0]}
@@ -306,6 +325,7 @@ R.forEach(function(r){var e=document.getElementById("cl"+r.id);if(e)e.hidden=r!=
 try{history.replaceState(null,"","#"+(p.role.cls.length>1?p.id:p.role.id))}catch(e){}}
 function fromHash(){show((location.hash||"").slice(1).toLowerCase())}
 document.getElementById("grid").addEventListener("click",function(e){var cb=e.target.closest(".cb");if(cb){show(cb.dataset.p);return}
+var ob=e.target.closest(".ovb");if(ob){var ov=document.getElementById("ov"+ob.dataset.o);if(ov)ov.scrollIntoView({behavior:"smooth",block:"start"});return}
 var hb=e.target.closest(".hb");if(hb){hb.classList.toggle("on");buffCheck();return}
 var u=e.target.closest(".use");
 if(u){var r=find(u.dataset.r),s=r.su[+u.dataset.u];
@@ -322,7 +342,7 @@ if(m)miss.push(b.b+(b.cp?" → "+b.cp[0]:(b.s?" → "+b.s:"")))});
 document.getElementById("bfm").textContent=miss.length?"Missing: "+miss.join(" · "):""}
 function setText(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 function calc(){
-P.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0,save=0,cs={},ac={};
+P.forEach(function(r){var rep={},raid=0,el=0,wipe=0,un=0,save=0,cs={},ac={},picked=[];
 r.ex.forEach(function(m){if(m.on&&m.rep!=null)rep[m.rep]=1});
 function add(m,s,i){var q=+qd(m)||0;
 var c=document.getElementById("c"+r.id+s+i),tr=document.getElementById("r"+r.id+s+i),act=s==="min"?(!rep[i]&&!!m.on):!!m.on;
@@ -332,7 +352,7 @@ var bp=document.getElementById("bp"+r.id+s+i);if(bp)bp.textContent=m.p==null?"no
 var sv=document.getElementById("s"+r.id+s+i),df=(m.p==null||m.cr==null)?null:m.p-m.cr;
 if(sv)sv.textContent=df==null?"":df>0?"Craft: "+fmt(m.cr)+" each, saves "+fmt(df)+" each"+(q>1?" ("+fmt(df*q)+")":""):"Craft: "+fmt(m.cr)+" each, buying is cheaper";
 if(act&&df>0)save+=df*q;
-var ck=m.bx?"b"+m.bx:(m.in||m.k);if(!act)return;ac[ck]=(ac[ck]||0)+1;if(m.p==null){un++;return}
+var ck=m.bx?"b"+m.bx:(m.in||m.k);if(!act)return;ac[ck]=(ac[ck]||0)+1;picked.push([ck,m,q]);if(m.p==null){un++;return}
 cs[ck]=(cs[ck]||0)+m.p*q;raid+=m.p*q;if(m.k==="el"){el+=m.p*q;wipe+=m.p}if(m.k==="fd")wipe+=m.p}
 r.min.forEach(function(m,i){add(m,"min",i)});r.ex.forEach(function(m,i){add(m,"ex",i)});
 CATS.forEach(function(c){setText("k"+r.id+c[0],ac[c[0]]?ac[c[0]]+" selected · "+fmt(cs[c[0]]||0):"none selected")});
@@ -355,7 +375,21 @@ var pl=document.querySelector("#p"+r.id+" .pl");if(pl)pl.textContent=r.role.raid
 setText("d"+r.id,(un?"≥ ":"")+fmt((raid-el)*WK));
 setText("b"+r.id,(un?"≥ ":"")+fmt(wipe));
 setText("v"+r.id,save>0?"Crafting instead of buying saves about "+fmt(save)+" on what you have ticked (needs Alchemy and the recipes; materials bought from the AH).":"");
+overview(r,picked,raid,un);
 setText("n"+r.id,un?un+" active item"+(un>1?"s":"")+" still need a price, so totals are a floor.":"")})}
+// the list at the bottom of each panel: what is ticked, grouped like the page, with its cost
+var OG=BOX.map(function(b){return ["b"+b[0],b[2]]}).concat(CATS.map(function(c){return [c[0],c[2]]}));
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function overview(r,picked,raid,un){var el=document.getElementById("ol"+r.id);if(!el)return;
+if(!picked.length){el.innerHTML='<p class="oe">Nothing ticked yet. Pick a setup above or tick items to build your list.</p>';return}
+var o="";OG.forEach(function(g){var its=picked.filter(function(x){return x[0]===g[0]});if(!its.length)return;
+o+='<div class="og"><h4>'+esc(g[1])+'</h4>';
+its.forEach(function(x){var m=x[1],q=x[2];o+='<div class="oi'+(m.p==null?' np':'')+'"><span class="onm">'+esc(m.n)+'</span><span class="oq">× '+q+'</span><span class="oc">'+(m.p==null?'no price':fmt(m.p*q))+'</span></div>'});
+o+='</div>'});
+var pre=un?"≥ ":"";
+o+='<div class="ot"><span>'+picked.length+' item'+(picked.length>1?'s':'')+'</span><span>Per raid <b>'+pre+fmt(raid)+'</b></span>'+(WK>1?'<span>Per week (2 raids) <b>'+pre+fmt(raid*WK)+'</b></span>':'')+'</div>';
+if(un)o+='<p class="oe">'+un+' item'+(un>1?'s have':' has')+' no price yet, so the totals are a floor.</p>';
+el.innerHTML=o}
 document.addEventListener("input",function(e){var t=e.target,d=t.dataset;
 if(d&&d.f){var m=find(d.r)[d.s][+d.i],v=parseFloat(t.value);
 if(d.f==="p")m.p=isNaN(v)?null:v;else m.q=isNaN(v)?0:v}calc()});

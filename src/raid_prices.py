@@ -30,8 +30,8 @@ VENDOR = {8925: 405}                                          # Crystal Vial: 5 
 # Suggested amounts for one 3 hour raid night. The minimum kit is 1 flask, 5 of the main elixir, 20 food and 6 weapon buffs.
 # Potions and explosives are not part of the minimum. When you tick one, the page suggests 5.
 # The raid tab kinds: ck campfire kits, cp camp objects, rs repair and engineering, sc buff scrolls,
-# cu cures and bandages, ut utility potions, pr protection potions.
-QTY = {"fl": 1, "el": 5, "fd": 20, "wp": 6, "po": 5, "bm": 5,
+# cu cures and bandages, ut utility potions, pr protection potions. qb is the Blasted Lands quest buffs (one each).
+QTY = {"fl": 1, "el": 5, "fd": 20, "wp": 6, "po": 5, "bm": 5, "qb": 1,
        "ck": 1, "cp": 1, "rs": 1, "sc": 6, "cu": 5, "ut": 3, "pr": 3}
 HDR = {"User-Agent": "raid-consumables/1.0"}
 URL = f"https://public-data.tradeskillmaster.com/{GAME}/{REGION}/realm/{REALM}/items.csv"
@@ -150,7 +150,7 @@ def item_cost(it, prices, estimated):
 # ---------------------------------------------------------------------------------------------
 # Every consumable, once. key: (label, item ids, kind, note, priority tag, buff groups, extras)
 # ids: alternatives, the cheapest listed one is used. A label with " / " links each part to its own id.
-# kind: fl flask, el elixir, fd food, wp weapon buff, po potion or rune, bm explosive, plus the raid tab kinds in QTY.
+# kind: fl flask, el elixir, fd food, wp weapon buff, po potion or rune, bm explosive, qb quest buff, plus the raid tab kinds in QTY.
 # tag: up = damage or healing boost, def = defensive, mana = mana, opt = minor optimization (the raid tab has its own).
 # groups: buff types. Two items that share a group do not stack, so the page lets you tick only one of them.
 # extras: q (own suggested amount), free (you make it yourself, costs nothing on the AH),
@@ -215,13 +215,14 @@ K("cleric", "Greater Cleric's Elixir", [250333], "el", "+40 healing", "up", ["he
 K("scrollcat", "Scroll of Cat Familiar", [277493], "el", "+12 Int, Wowhead lists it for Mages", "opt", ["catfam"])
 K("scrollprot", "Scroll of Protection IV", [10305], "el", "armor, Wowhead lists it for Mages", "def", ["scrollarmor"])
 # Blasted Lands buffs: each repeatable quest turn-in gives one item (unique, so you carry one of each).
-# Priced from the quest parts on the AH, see QUESTS below. One guide says only one can be active at a time.
+# Priced from the quest parts on the AH, see QUESTS below. Only one can be active at a time.
+# Kind qb: the page lists them in their own extras section, not with the elixirs.
 QN = " Repeatable quest, priced from the parts: "
-K("roids", "R.O.I.D.S.", [8410], "el", "+25 Strength for 1 hour, from Bloodmage Drazial." + QN + "3 Snickerfang Jowl, 2 Blasted Boar Lung, 1 Scorpok Pincer.", "up", ["bl"], q=1)
-K("scorpok", "Ground Scorpok Assay", [8412], "el", "+25 Agility for 1 hour, from Bloodmage Drazial." + QN + "3 Scorpok Pincer, 2 Vulture Gizzard, 1 Blasted Boar Lung.", "up", ["bl"], q=1)
-K("lungjuice", "Lung Juice Cocktail", [8411], "el", "+25 Stamina for 1 hour, from Bloodmage Drazial." + QN + "3 Blasted Boar Lung, 2 Scorpok Pincer, 1 Basilisk Brain.", "def", ["bl"], q=1)
-K("cortex", "Cerebral Cortex Compound", [8423], "el", "+25 Intellect for 1 hour, from Bloodmage Lynnore." + QN + "10 Basilisk Brain, 2 Vulture Gizzard.", "mana", ["bl"], q=1)
-K("gizzard", "Gizzard Gum", [8424], "el", "+25 Spirit for 1 hour, from Bloodmage Lynnore." + QN + "10 Vulture Gizzard, 2 Snickerfang Jowl.", "mana", ["bl"], q=1)
+K("roids", "R.O.I.D.S.", [8410], "qb", "+25 Strength for 1 hour, from Bloodmage Drazial." + QN + "3 Snickerfang Jowl, 2 Blasted Boar Lung, 1 Scorpok Pincer.", "up", ["bl"], q=1)
+K("scorpok", "Ground Scorpok Assay", [8412], "qb", "+25 Agility for 1 hour, from Bloodmage Drazial." + QN + "3 Scorpok Pincer, 2 Vulture Gizzard, 1 Blasted Boar Lung.", "up", ["bl"], q=1)
+K("lungjuice", "Lung Juice Cocktail", [8411], "qb", "+25 Stamina for 1 hour, from Bloodmage Drazial." + QN + "3 Blasted Boar Lung, 2 Scorpok Pincer, 1 Basilisk Brain.", "def", ["bl"], q=1)
+K("cortex", "Cerebral Cortex Compound", [8423], "qb", "+25 Intellect for 1 hour, from Bloodmage Lynnore." + QN + "10 Basilisk Brain, 2 Vulture Gizzard.", "mana", ["bl"], q=1)
+K("gizzard", "Gizzard Gum", [8424], "qb", "+25 Spirit for 1 hour, from Bloodmage Lynnore." + QN + "10 Vulture Gizzard, 2 Snickerfang Jowl.", "mana", ["bl"], q=1)
 # quest reward -> parts handed in (item id: count). Parts: 8391 Snickerfang Jowl, 8392 Blasted Boar Lung,
 # 8393 Scorpok Pincer, 8394 Basilisk Brain, 8396 Vulture Gizzard. Checked on outof.games (Forever) and gamingcy.
 QUESTS = {8410: {8391: 3, 8392: 2, 8393: 1}, 8411: {8392: 3, 8393: 2, 8394: 1}, 8412: {8393: 3, 8396: 2, 8392: 1},
