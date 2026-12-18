@@ -197,8 +197,8 @@ input[type=number]{width:100%}
 @media (max-width:700px){.tab b{font-size:10px}.cb{font-size:12.5px;padding:4px 10px}.bt tr{grid-template-columns:1fr 1fr}.bt td:first-child{grid-column:1/-1}}
 /* your selections: a sticky list beside the page on wide screens, a bar at the bottom on phones */
 .panel{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:0}
-.panel>*{grid-column:1}
-.panel>.ov{grid-column:2;grid-row:1/span 60;align-self:start;position:sticky;top:10px;margin:10px;border:1px solid var(--c);border-radius:10px;background:var(--bg);max-height:calc(100vh - 20px);display:flex;flex-direction:column}
+.pm{min-width:0}
+.panel>.ov{align-self:start;position:sticky;top:10px;margin:10px;border:1px solid var(--c);border-radius:10px;background:var(--bg);max-height:calc(100vh - 20px);display:flex;flex-direction:column}
 .ovh{appearance:none;font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding:10px 12px 6px;cursor:default}
 .ovh h3{margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
 .ovh .ovn{color:var(--mut);font-size:12.5px}
@@ -324,7 +324,7 @@ tabs+='<button class="tab" type="button" data-t="'+r.id+'" style="--c:'+r.c+'"><
 if(r.cls.length>1){h+='<div class="cls" id="cl'+r.id+'" style="--c:'+r.c+'" hidden><span>Your class:</span>';
 r.cls.forEach(function(c){h+='<button type="button" class="cb" data-p="'+c.id+'" style="--k:'+(c.cc||r.c)+';--kt:'+ink(c.cc||r.c)+'">'+c.n+'<small>'+c.who.split(" (")[0]+'</small></button>'});h+='</div>'}});
 P.forEach(function(r){var rd=r.role.raid;
-h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
+h+='<section class="panel" id="p'+r.id+'" style="--c:'+r.c+'" hidden><div class="pm"><div class="sum"><div><h2>'+r.ic+' '+(r.role.cls.length>1?r.n+' <span class="rn">'+r.role.n+'</span>':r.role.n)+'</h2><div class="who">'+r.who+'</div></div><div class="tot'+(rd?' one':'')+'"><div><b id="a'+r.id+'">—</b><span class="pl">'+(rd?'Ticked, per raid':'Per raid')+'</span></div>'+(rd?'':'<div><b id="d'+r.id+'">—</b><span>Without elixirs</span></div><div><b id="b'+r.id+'">—</b><span>Per wipe</span></div>')+'</div></div><div class="msg"><div class="nb" id="n'+r.id+'"></div><div class="sv" id="v'+r.id+'"></div></div>'+(rd?buffs(r.role):'')+setups(r)+(rd?'':boxes(r))+chips(r);
 CATS.forEach(function(c){var list=[],rows="";
 r.min.forEach(function(m,i){if(m.k!==c[0]||m.bx)return;list.push([m,"min",i]);
 r.ex.forEach(function(x,j){if(x.rep===i)list.push([x,"ex",j])})});
@@ -338,7 +338,7 @@ if(!rows)return;
 var xt=!rd&&["fd","wp","qb","bm"].indexOf(c[0])>=0;
 if(xt&&!r._xh){r._xh=1;h+='<div class="xh">More extras<small>Optional buffs that stack with your kit. Open a list to add one.</small></div>'}
 h+='<details class="cat"'+(rd||!xt?' open':'')+'><summary class="ch"><h3>'+c[1]+' '+c[2]+'</h3><span>'+c[3]+'</span><em class="ks" id="k'+r.id+c[0]+'"></em></summary><table><thead><tr><th>Item</th><th>Priority</th><th class="sg">Suggested</th><th>Your qty</th><th>Price (g)</th><th class="r">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></details>'});
-h+='<aside class="ov" id="ov'+r.id+'"><button type="button" class="ovh" data-o="'+r.id+'"><h3>Your selections</h3><span class="ovn" id="on'+r.id+'"></span><b class="ovt" id="ot'+r.id+'">—</b><span class="ovx">▴</span></button><div class="ovb2" id="ol'+r.id+'"></div></aside></section>'});
+h+='</div><aside class="ov" id="ov'+r.id+'"><button type="button" class="ovh" data-o="'+r.id+'"><h3>Your selections</h3><span class="ovn" id="on'+r.id+'"></span><b class="ovt" id="ot'+r.id+'">—</b><span class="ovx">▴</span></button><div class="ovb2" id="ol'+r.id+'"></div></aside></section>'});
 document.getElementById("tabs").innerHTML=tabs;
 document.getElementById("grid").innerHTML=h;
 function find(id){return P.filter(function(x){return x.id===id})[0]}
